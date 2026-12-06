@@ -45,6 +45,13 @@ export class Itinerary {
       org: 'Bouygues Telecom',
       desc: $localize`:@@xp.hackathon.d:Une solution construite avec Build Agent de ServiceNow et l'optimisation de processus par l'IA, aux côtés de deux coéquipiers de Bouygues Telecom.`,
     },
+    {
+      kind: 'cert',
+      ym: '2026-06',
+      title: 'CIS CMDB & Data Foundations',
+      org: 'ServiceNow',
+      desc: $localize`:@@xp.df.d:Nouveau prérequis du programme de certification 2026.`,
+    },
     { kind: 'event', ym: '2026-05', title: 'Knowledge 2026', org: EVENT },
     {
       kind: 'event',
@@ -64,13 +71,6 @@ export class Itinerary {
       title: 'Certified Technical Architect',
       org: 'ServiceNow',
       desc: $localize`:@@xp.cta.d:Valide cinq années d'expérience sur la plateforme.`,
-    },
-    {
-      kind: 'cert',
-      ym: '2025-06',
-      title: 'CIS CMDB & Data Foundations',
-      org: 'ServiceNow',
-      desc: $localize`:@@xp.df.d:Nouveau prérequis du programme de certification 2026.`,
     },
     {
       kind: 'cert',

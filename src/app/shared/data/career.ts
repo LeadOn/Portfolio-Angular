@@ -92,8 +92,8 @@ const REACHED: Omit<Milestone, 'alt'>[] = [
     pin: true,
   },
   {
-    t: 2025.47,
-    ym: '2025-06',
+    t: 2026.42,
+    ym: '2026-06',
     code: 'CIS-DF',
     label: $localize`:@@bm.df:Implementation Specialist CMDB / Data Foundations`,
     kind: 'cert',

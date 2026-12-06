@@ -15,7 +15,7 @@
     { t: 2024.45, code: 'CIS-CSM' },
     { t: 2025.37, code: 'RAMPCAMP', quiet: true },
     { t: 2025.45, code: 'CTA' },
-    { t: 2025.47, code: 'CIS-DF', quiet: true },
+    { t: 2026.42, code: 'CIS-DF' },
     { t: 2026.54, code: 'HACKATHON', summit: true },
   ];
   /** Talks: tagged on the profile, they leave the ridge as it is. */
@@ -257,8 +257,8 @@
   }[lang];
 
   const CERTS = [
+    ['CIS-DF', 'CMDB & Data Foundations', '06.2026'],
     ['CTA', 'Certified Technical Architect', '06.2025'],
-    ['CIS-DF', 'CMDB & Data Foundations', '06.2025'],
     ['CIS-CSM', 'Customer Service Management', '06.2024'],
     ['CAD', 'Certified Application Developer', '10.2023'],
     ['CIS-ITSM', 'IT Service Management', '03.2023'],
@@ -412,7 +412,7 @@
     const svg = document.getElementById('profile');
     const W = svg.getBoundingClientRect().width;
     const H = svg.getBoundingClientRect().height;
-    const PAD_TOP = 34; // room for the tags above the summit
+    const PAD_TOP = 38; // room for the tags above the summit
     const BASE = H - 13; // year labels below
     const x = (t) => ((t - T0) / (T1 - T0)) * W;
     const smooth = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
@@ -459,44 +459,91 @@
     });
 
     // Tags, as on the site's terrain: certifications and distinctions stand above the ridge, talks
-    // hang below it. Each tag takes the shortest stem, centred or as a flag, that overlaps no other.
-    const tags = [
+    // hang below it. A tag is centred on its stem or flagged to one side, on the shortest stem that
+    // crosses no other tag or stem. Certifications and distinctions must all fit: a small search
+    // tries the combinations; the talks then take the room that is left.
+    const TAG_H = 10;
+    const RUNGS_UP = [8, 20, 32];
+    const RUNGS_DOWN = [8, 18];
+    const items = [
       ...REACHED.filter((m) => !m.quiet).map((m) => ({ ...m, kind: m.summit ? 'summit' : 'geo' })),
       ...TALKS.map((m) => ({ ...m, kind: m.summit ? 'summit' : 'view' })),
-    ].sort((a, b) => (a.kind === 'view') - (b.kind === 'view') || a.t - b.t);
-    const TAG_H = 10;
-    const placed = [];
-    const free = (box) =>
-      box.t >= -8 &&
-      !placed.some((o) => box.l < o.r + 2 && box.r > o.l - 2 && box.t < o.b + 2 && box.b > o.t - 2);
-    for (const m of tags) {
-      const fx = x(m.t);
-      const fy = y(ridge(m.t));
-      const hang = m.kind === 'view';
-      const g = el('g', {});
-      const label = el('text', { class: `tag-text ${m.kind}` }, g);
-      label.textContent = m.code;
-      const w = label.getComputedTextLength() + 7;
-      const flag = w / 2 - 4;
-      let best = null;
-      for (const stem of hang ? [8, 18] : [10, 20, 30, 40]) {
-        for (const shift of [0, flag, -flag]) {
-          const top = hang ? fy + stem : fy - stem - TAG_H;
-          const box = { l: fx + shift - w / 2, r: fx + shift + w / 2, t: top, b: top + TAG_H };
-          if (hang && box.b > BASE - 1) continue;
-          if (free(box)) { best = { box, stem }; break; }
+    ]
+      .sort((p, q) => p.t - q.t)
+      .map((m) => {
+        const fx = x(m.t);
+        const fy = y(ridge(m.t));
+        const hang = m.kind === 'view';
+        const g = el('g', {});
+        const label = el('text', { class: `tag-text ${m.kind}` }, g);
+        label.textContent = m.code;
+        const w = label.getComputedTextLength() + 7;
+        const flag = w / 2 - 4;
+        const options = [];
+        for (const stem of hang ? RUNGS_DOWN : RUNGS_UP) {
+          for (const shift of [0, -flag, flag]) {
+            const top = hang ? fy + stem : fy - stem - TAG_H;
+            const box = { l: fx + shift - w / 2, r: fx + shift + w / 2, t: top, b: top + TAG_H };
+            const line = { l: fx, r: fx, t: hang ? fy + 2 : box.b, b: hang ? box.t : fy - 2 };
+            if (box.t < 0 || (hang && box.b > BASE - 1)) continue;
+            options.push({ box, line });
+          }
         }
-        if (best) break;
+        return { ...m, fx, fy, w, g, label, options };
+      });
+
+    const hits = (p, q) => p.l < q.r + 2 && p.r > q.l - 2 && p.t < q.b + 2 && p.b > q.t - 2;
+    const chosen = new Map();
+    const fits = (o) =>
+      [...chosen.values()].every(
+        (c) => !hits(o.box, c.box) && !hits(o.line, c.box) && !hits(o.box, c.line),
+      );
+    const required = items.filter((m) => m.kind !== 'view');
+    let budget = 50000;
+    const solve = (i) => {
+      if (i === required.length) return true;
+      for (const o of required[i].options) {
+        if (--budget < 0) return false;
+        if (!fits(o)) continue;
+        chosen.set(required[i], o);
+        if (solve(i + 1)) return true;
+        chosen.delete(required[i]);
       }
-      if (!best) continue; // no room: the milestone keeps its foot only
-      const { box } = best;
-      placed.push(box);
-      el('line', { x1: fx, x2: fx, y1: hang ? fy + 2 : box.b, y2: hang ? box.t : fy - 2, class: `stem ${m.kind}` }, g);
-      const frame = el('rect', { x: box.l, y: box.t, width: w, height: TAG_H, class: `tag ${m.kind}` }, g);
-      g.insertBefore(frame, label);
-      label.setAttribute('x', (box.l + box.r) / 2);
-      label.setAttribute('y', box.t + 7);
-      el('rect', { x: fx - 2, y: fy - 2, width: 4, height: 4, transform: `rotate(45 ${fx} ${fy})`, class: `foot ${m.kind}` });
+      return false;
+    };
+    if (!solve(0)) {
+      // No full solution: place them one by one, as many as fit.
+      chosen.clear();
+      for (const m of required) {
+        const o = m.options.find(fits);
+        if (o) chosen.set(m, o);
+      }
+    }
+    for (const m of items.filter((m) => m.kind === 'view')) {
+      const o = m.options.find(fits);
+      if (o) chosen.set(m, o);
+    }
+
+    for (const m of items) {
+      const o = chosen.get(m);
+      if (o) {
+        const { box, line } = o;
+        el('line', { x1: m.fx, x2: m.fx, y1: line.t, y2: line.b, class: `stem ${m.kind}` }, m.g);
+        const frame = el('rect', { x: box.l, y: box.t, width: m.w, height: TAG_H, class: `tag ${m.kind}` }, m.g);
+        m.g.insertBefore(frame, m.label);
+        m.label.setAttribute('x', (box.l + box.r) / 2);
+        m.label.setAttribute('y', box.t + 7);
+      } else {
+        m.g.remove(); // no room: the milestone keeps its foot only
+      }
+      el('rect', {
+        x: m.fx - 2,
+        y: m.fy - 2,
+        width: 4,
+        height: 4,
+        transform: `rotate(45 ${m.fx} ${m.fy})`,
+        class: `foot ${m.kind}`,
+      });
     }
 
     document.body.dataset.ready = '';

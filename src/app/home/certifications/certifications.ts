@@ -13,8 +13,8 @@ const CIS = $localize`:@@certs.cis:Certified Implementation Specialist`;
 })
 export class Certifications {
   protected readonly certifications = [
+    { code: 'CIS-DF', title: 'CMDB & Data Foundations', kind: CIS, ym: '2026-06' },
     { code: 'CTA', title: 'Certified Technical Architect', kind: 'ServiceNow', ym: '2025-06' },
-    { code: 'CIS-DF', title: 'CMDB & Data Foundations', kind: CIS, ym: '2025-06' },
     { code: 'CIS-CSM', title: 'Customer Service Management', kind: CIS, ym: '2024-06' },
     { code: 'CAD', title: 'Certified Application Developer', kind: 'ServiceNow', ym: '2023-10' },
     { code: 'CIS-ITSM', title: 'IT Service Management', kind: CIS, ym: '2023-03' },

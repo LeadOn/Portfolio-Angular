@@ -28,7 +28,7 @@
     { t: 2024.45, ym: '2024-06', code: 'CIS-CSM', fr: 'Implementation Specialist CSM', en: 'Implementation Specialist CSM', pin: true },
     { t: 2025.37, ym: '2025-05', code: 'RAMPCAMP', fr: 'Accréditation GenAI RampCamp', en: 'GenAI RampCamp accreditation' },
     { t: 2025.45, ym: '2025-06', code: 'CTA', fr: 'Certified Technical Architect', en: 'Certified Technical Architect', pin: true },
-    { t: 2025.47, ym: '2025-06', code: 'CIS-DF', fr: 'Implementation Specialist CMDB / Data Foundations', en: 'Implementation Specialist CMDB / Data Foundations' },
+    { t: 2026.42, ym: '2026-06', code: 'CIS-DF', fr: 'Implementation Specialist CMDB / Data Foundations', en: 'Implementation Specialist CMDB / Data Foundations' },
     { t: 2026.54, ym: '2026-07', code: 'HACKATHON', fr: 'Lauréat du Hackathon IA ServiceNow, avec Bouygues Telecom', en: 'Winner, ServiceNow AI Hackathon, with Bouygues Telecom', pin: true, summit: true }
   ];
   BM.forEach((b, i) => { b.alt = i + 1; });

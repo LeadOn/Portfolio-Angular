@@ -1,0 +1,569 @@
+/* Printable CV: the survey sheet in ink on paper. The neon does not print: every accent goes
+   to full ink (void-900), secondary text to regolith-500, rules to a light regolith tint. */
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+:root {
+  --ink: var(--void-900);
+  --ink-2: var(--regolith-500);
+  --rule: color-mix(in srgb, var(--regolith-500) 30%, #fff);
+  --tint: color-mix(in srgb, var(--regolith-500) 7%, #fff);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--regolith-200);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 7.8pt;
+  line-height: 1.34;
+  color: var(--ink);
+  font-kerning: normal;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+b,
+strong {
+  font-weight: 650;
+}
+
+.sheet {
+  width: 210mm;
+  height: 297mm;
+  margin: 10mm auto;
+  padding: 0 13mm 9mm;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+@media print {
+  html {
+    background: #fff;
+  }
+  .sheet {
+    margin: 0;
+  }
+}
+
+/* ---------- Type roles (DESIGN.md, Typography) ---------- */
+.massif {
+  font-weight: 800;
+  font-stretch: 125%;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 24pt;
+  line-height: 1;
+}
+
+.mare {
+  font-style: italic;
+  font-size: 11pt;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+
+.place {
+  font-weight: 650;
+  font-size: 9.6pt;
+  line-height: 1.25;
+}
+
+.label {
+  font-weight: 600;
+  font-stretch: 75%;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 8.4pt;
+}
+
+.spot {
+  font-family: var(--font-mono);
+  font-size: 6.6pt;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+/* ---------- Sheet ruler: minor tick every 2mm, major every 10mm ---------- */
+.ruler {
+  flex: none;
+  height: 2.6mm;
+  margin: 0 -13mm 5mm;
+  border-top: 2.2mm solid var(--ink);
+  background:
+    repeating-linear-gradient(90deg, var(--ink) 0 0.6pt, transparent 0.6pt 10mm) 13mm 0 / calc(100% - 26mm) 2.6mm no-repeat,
+    repeating-linear-gradient(90deg, var(--ink-2) 0 0.4pt, transparent 0.4pt 2mm) 13mm 0 / calc(100% - 26mm) 1.2mm no-repeat;
+}
+
+/* ---------- Head ---------- */
+.head {
+  display: grid;
+  grid-template-columns: 11mm 1fr 26mm;
+  gap: 5mm;
+  align-items: start;
+}
+
+.mark {
+  width: 11mm;
+  height: 11mm;
+  margin-top: 0.4mm;
+}
+
+.who .mare {
+  margin-top: 2mm;
+}
+
+.handle {
+  white-space: nowrap;
+}
+
+.lead {
+  margin-top: 2.4mm;
+  max-width: 64ch;
+  font-size: 8.8pt;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.photo {
+  width: 26mm;
+  height: 26mm;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  outline: 0.6pt solid var(--ink);
+  outline-offset: 1.2mm;
+}
+
+.contacts {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm 4.2mm;
+  margin-top: 3mm;
+  padding: 1.6mm 0;
+  border-top: 1.5pt solid var(--ink);
+  border-bottom: 0.5pt solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 6.3pt;
+  white-space: nowrap;
+}
+
+.open {
+  margin-top: 2.6mm;
+  justify-content: center;
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-stretch: 75%;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 7pt;
+  display: flex;
+  align-items: center;
+  gap: 1.6mm;
+}
+
+.dot {
+  width: 1.8mm;
+  height: 1.8mm;
+  background: var(--ink);
+  transform: rotate(45deg);
+}
+
+/* ---------- Survey profile ---------- */
+.profile {
+  margin-top: 3mm;
+}
+
+#profile {
+  display: block;
+  width: 100%;
+  height: 25mm;
+  overflow: visible;
+}
+
+#profile .grid {
+  stroke: var(--rule);
+  stroke-width: 0.5;
+}
+#profile .grid.future {
+  stroke-dasharray: 1.5 2;
+}
+#profile .year {
+  font-family: var(--font-mono);
+  font-size: 6px;
+  fill: var(--ink-2);
+}
+#profile .land {
+  fill: var(--tint);
+  stroke: none;
+}
+#profile .contour {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 0.45;
+  opacity: 0.55;
+}
+#profile .ridge {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+#profile .edge {
+  stroke: var(--ink);
+  stroke-width: 0.8;
+}
+#profile .edge.future {
+  stroke: var(--ink-2);
+  stroke-dasharray: 3 2.5;
+}
+#profile .planned {
+  fill: #fff;
+  stroke: var(--ink-2);
+  stroke-width: 0.8;
+  stroke-dasharray: 2 1.5;
+}
+#profile .stem {
+  stroke: var(--ink);
+  stroke-width: 0.6;
+}
+#profile .stem.view {
+  stroke: var(--ink-2);
+  stroke-dasharray: 1.2 1.2;
+}
+#profile .tag {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 0.6;
+}
+#profile .tag.view {
+  stroke: var(--ink-2);
+}
+#profile .tag.summit {
+  fill: var(--ink);
+}
+#profile .tag-text {
+  font-family: var(--font-mono);
+  font-size: 6px;
+  text-anchor: middle;
+  fill: var(--ink);
+}
+#profile .tag-text.view {
+  fill: var(--ink-2);
+}
+#profile .tag-text.summit {
+  fill: #fff;
+}
+#profile .foot {
+  fill: var(--ink);
+}
+#profile .foot.view {
+  fill: #fff;
+  stroke: var(--ink-2);
+  stroke-width: 0.6;
+}
+
+.profile figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 4mm;
+  margin-top: 1.4mm;
+  font-size: 7pt;
+  color: var(--ink-2);
+}
+.profile figcaption b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.legend {
+  display: flex;
+  gap: 3.5mm;
+}
+.legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 1mm;
+}
+.legend .sym {
+  width: 3.2mm;
+  height: 3.2mm;
+  color: var(--ink);
+}
+.dash {
+  display: inline-block;
+  width: 5mm;
+  border-top: 0.8pt dashed var(--ink-2);
+}
+
+/* ---------- Body: main column and side column ---------- */
+.body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 65mm;
+  gap: 6mm;
+  margin-top: 4mm;
+  min-height: 0;
+}
+
+.side {
+  border-left: 0.5pt solid var(--rule);
+  padding-left: 5mm;
+}
+
+section + section {
+  margin-top: 3.2mm;
+}
+
+/* Every list or legend sits under a 2px index rule (DESIGN.md, Shapes). */
+h2.label {
+  padding-bottom: 1.2mm;
+  margin-bottom: 2mm;
+  border-bottom: 1.5pt solid var(--ink);
+}
+
+.sub {
+  margin: 2.6mm 0 1.2mm;
+  font-weight: 600;
+  font-stretch: 75%;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 7pt;
+  color: var(--ink-2);
+}
+
+.note,
+.small {
+  font-size: 7.2pt;
+  color: var(--ink-2);
+  line-height: 1.4;
+}
+.note {
+  margin-top: 1.6mm;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6mm;
+}
+
+.stack {
+  margin-top: 1.6mm;
+}
+.stack b {
+  color: var(--ink);
+}
+
+.muted {
+  color: var(--ink-2);
+}
+
+.sym {
+  width: 3.6mm;
+  height: 3.6mm;
+  flex: none;
+}
+
+/* Waypoint trajectory, with no positioned box: the PDF then reads in document order (ATS). */
+.trajectory {
+  list-style: none;
+  background: repeating-linear-gradient(var(--ink-2) 0 1.2mm, transparent 1.2mm 2mm) 1.65mm 4.4mm / 1pt
+    calc(100% - 4.4mm) no-repeat;
+}
+.job {
+  display: grid;
+  grid-template-columns: 3.6mm 1fr;
+  column-gap: 2.9mm;
+}
+.job > * {
+  grid-column: 2;
+}
+.job > .node {
+  grid-column: 1;
+  grid-row: 1;
+  background: #fff;
+}
+.job + .job {
+  margin-top: 2.6mm;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 3mm;
+}
+.org {
+  font-weight: 600;
+  font-size: 8.2pt;
+}
+.job .row {
+  margin-top: 0.2mm;
+}
+.steps {
+  margin-top: 0.4mm;
+  font-style: italic;
+  font-size: 7.6pt;
+  color: var(--ink-2);
+}
+.points {
+  margin-top: 1.2mm;
+  padding-left: 3.4mm;
+}
+.points li {
+  padding-left: 0.6mm;
+}
+.points li + li {
+  margin-top: 0.5mm;
+}
+.points li::marker {
+  content: '–  ';
+  color: var(--ink-2);
+}
+
+/* Events, awards and school: one hairline row each, date in mono. */
+.events,
+.school {
+  list-style: none;
+}
+.events li,
+.school li {
+  display: grid;
+  grid-template-columns: 3.6mm 12mm 1fr;
+  gap: 2mm;
+  align-items: start;
+  padding: 1.1mm 0;
+  border-bottom: 0.5pt solid var(--rule);
+}
+.school li {
+  display: block;
+  font-size: 7.6pt;
+  line-height: 1.3;
+}
+.school .row span {
+  display: inline;
+}
+.school .spot {
+  padding-top: 0;
+}
+.events li:first-child,
+.school li:first-child {
+  padding-top: 0;
+}
+.events .spot,
+.school .spot {
+  padding-top: 0.5mm;
+}
+.events span,
+.school span {
+  color: var(--ink-2);
+}
+.school span {
+  display: block;
+}
+.events .view .sym {
+  color: var(--ink-2);
+}
+
+/* Benchmark rows: geodetic point, boxed code, title, date. */
+.bench {
+  list-style: none;
+}
+.bench li {
+  display: grid;
+  grid-template-columns: 3.2mm 15mm 1fr;
+  column-gap: 1.8mm;
+  row-gap: 0.4mm;
+  align-items: center;
+  padding: 0.6mm 0;
+  border-bottom: 0.5pt solid var(--rule);
+}
+.bench li:first-child {
+  padding-top: 0;
+}
+.bench .sym {
+  width: 3.2mm;
+  height: 3.2mm;
+}
+.bench .code {
+  font-family: var(--font-mono);
+  font-size: 6.2pt;
+  border: 0.6pt solid var(--ink);
+  padding: 0.3mm 0;
+  text-align: center;
+}
+.bench .t {
+  grid-column: 2 / -1;
+  font-size: 7.6pt;
+  line-height: 1.25;
+}
+.bench time {
+  justify-self: end;
+  color: var(--ink-2);
+  font-size: 6pt;
+}
+
+/* Key / value rows: skills in years, languages, accreditations. */
+.kv {
+  list-style: none;
+}
+.kv li {
+  display: flex;
+  justify-content: space-between;
+  gap: 2mm;
+  padding: 0.55mm 0;
+  border-bottom: 0.5pt solid var(--rule);
+}
+.kv li:first-child {
+  padding-top: 0;
+}
+.layers li span:first-child {
+  font-weight: 600;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2mm;
+  margin-bottom: 1.4mm;
+}
+.chip {
+  border: 0.6pt solid var(--ink);
+  padding: 0.3mm 1.4mm;
+  font-weight: 600;
+  font-stretch: 75%;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 6.6pt;
+}
+
+/* ---------- Foot ---------- */
+.foot {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3mm;
+  padding-top: 1.6mm;
+  border-top: 0.5pt solid var(--rule);
+  color: var(--ink-2);
+}

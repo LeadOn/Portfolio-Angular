@@ -1,0 +1,12 @@
+# Build output and caches
+dist/
+.angular/
+node_modules/
+# Hand-authored brand book and the files of the design tooling (impeccable)
+brand/
+.impeccable/
+DESIGN.md
+PRODUCT.md
+.playwright-mcp/
+# Translation files are written by `ng extract-i18n`
+src/locale/

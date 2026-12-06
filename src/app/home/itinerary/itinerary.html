@@ -1,0 +1,94 @@
+<section appSection sheet="C1" id="itinerary" aria-labelledby="h-itinerary">
+  <div
+    appSectionIntro
+    headingId="h-itinerary"
+    i18n-heading="@@xp.title"
+    heading="Itinéraire"
+    i18n-lede="@@xp.lede"
+    lede="Le parcours se lit comme une trajectoire : les postes et les certifications pèsent plus que les événements, qui restent sur une ligne."
+  ></div>
+
+  <ul
+    class="col-span-full mb-16 grid grid-cols-4 border-t-2 border-b border-t-regolith-200 border-b-hairline max-md:grid-cols-2"
+    role="list"
+  >
+    @for (stat of stats; track stat.label) {
+      <li
+        class="grid gap-[0.2rem] p-6 pl-0 not-first:border-l not-first:border-hairline not-first:pl-6 max-md:nth-3:border-l-0 max-md:nth-3:pl-0 max-md:nth-[n+3]:border-t"
+      >
+        <b
+          class="text-[clamp(1.8rem,1.2rem+2vw,2.75rem)] leading-none font-extrabold text-regolith-100 font-stretch-112%"
+          >{{ stat.value }}</b
+        >
+        <span class="text-[0.95rem] text-regolith-300">{{ stat.label }}</span>
+      </li>
+    }
+  </ul>
+
+  <div
+    class="col-span-full mb-6 flex flex-wrap gap-2"
+    role="group"
+    i18n-aria-label="@@xp.filtersLabel"
+    aria-label="Filtrer l'itinéraire"
+  >
+    @for (option of filters; track option.kind) {
+      <button
+        type="button"
+        class="min-h-10 cursor-pointer border border-regolith-500 bg-transparent px-[0.8rem] py-[0.35rem] text-[0.8rem] font-semibold tracking-widest text-regolith-200 uppercase font-stretch-condensed transition-[background-color,color,border-color] duration-120 ease-snap hover:border-regolith-100 hover:text-regolith-100 aria-pressed:border-neon aria-pressed:bg-neon aria-pressed:text-void-900"
+        [attr.aria-pressed]="filter() === option.kind"
+        (click)="filter.set(option.kind)"
+      >
+        {{ option.label
+        }}<span class="ml-[0.4rem] font-mono text-[0.7rem] tracking-normal tabular-nums">{{
+          option.count
+        }}</span>
+      </button>
+    }
+  </div>
+
+  <!-- The trajectory: an amber dotted line linking the waypoints. -->
+  <ol
+    class="relative col-[1/span_9] before:absolute before:top-[0.6rem] before:bottom-[0.6rem] before:left-[0.9rem] before:w-0 before:border-l-2 before:border-dashed before:border-[color-mix(in_srgb,var(--neon-2)_70%,transparent)] max-lg:col-span-full"
+  >
+    @for (waypoint of shown(); track waypoint.ym + waypoint.title) {
+      <li class="relative grid grid-cols-[2rem_7rem_1fr] gap-4 py-4 max-md:grid-cols-[2rem_1fr]">
+        @if (waypoint.kind === 'event' && !waypoint.highlight) {
+          <svg
+            class="relative ml-[0.18rem] size-6 bg-void-900 text-regolith-100"
+            aria-hidden="true"
+          >
+            <use [attr.href]="symbols[waypoint.kind]" />
+          </svg>
+        } @else {
+          <svg class="relative size-[1.85rem] bg-void-900 text-regolith-100" aria-hidden="true">
+            <use [attr.href]="symbols[waypoint.kind]" />
+          </svg>
+        }
+        <time
+          class="pt-[0.35rem] font-mono text-[0.75rem] text-neon-2 max-md:col-2 max-md:pt-0"
+          [attr.datetime]="waypoint.ym"
+          >{{ waypoint.ym }}</time
+        >
+        <div class="max-md:col-2">
+          @if (waypoint.kind === 'event' && !waypoint.highlight) {
+            <h3 class="text-[0.98rem] font-medium text-balance text-regolith-200">
+              {{ waypoint.title }}
+            </h3>
+          } @else {
+            <h3 class="text-[1.1rem] font-demibold text-balance">{{ waypoint.title }}</h3>
+          }
+          @if (waypoint.org) {
+            <p class="mt-[0.15rem] max-w-[60ch] text-pretty text-regolith-200 italic">
+              {{ waypoint.org }}
+            </p>
+          }
+          @if (waypoint.desc) {
+            <p class="mt-[0.15rem] max-w-[60ch] text-pretty text-regolith-300">
+              {{ waypoint.desc }}
+            </p>
+          }
+        </div>
+      </li>
+    }
+  </ol>
+</section>

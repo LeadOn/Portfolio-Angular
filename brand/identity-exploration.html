@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr" data-neon="acid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pistes · Monogramme &amp; avatar · Relevé lunaire</title>
+<meta name="theme-color" content="#0B0D10">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="brand.css">
+<script>
+  (function () { var n = new URLSearchParams(location.search).get('neon'); if (n === 'amber' || n === 'acid') document.documentElement.dataset.neon = n; })();
+</script>
+<style>
+  .opt { display: grid; grid-template-columns: 4.5rem minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--grid-gutter); align-items: center; padding-block: var(--space-6); border-top: 1px solid var(--color-hairline); }
+  .opt:last-child { border-bottom: 1px solid var(--color-hairline); }
+  .opt__key { font-stretch: 125%; font-weight: 800; font-size: 2.6rem; line-height: 1; color: var(--neon); }
+  .opt--ref .opt__key { color: var(--regolith-400); font-size: 1rem; font-stretch: 75%; text-transform: uppercase; letter-spacing: .1em; }
+  .opt__big { background: var(--void-950); border: 1px solid var(--color-hairline); aspect-ratio: 16 / 10; display: grid; place-items: center; }
+  .opt__big svg { width: 42%; height: auto; color: var(--regolith-100); }
+  .opt__sizes { display: grid; gap: var(--space-4); }
+  .opt__sizes .row { display: flex; align-items: center; gap: var(--space-5); }
+  .opt__sizes .row svg { color: var(--regolith-100); flex: none; }
+  .tile { background: var(--void-900); border: 1px solid var(--regolith-700); display: grid; place-items: center; }
+  .lock { display: flex; align-items: center; gap: 0.9rem; }
+  .lock svg { width: 3.2rem; height: auto; color: var(--regolith-100); }
+  .lock .lu-name { font-size: 1.05rem; }
+  .lock .lu-handle { font-size: 0.85rem; margin-top: 0.25rem; }
+  .opt__txt h3 { margin-bottom: var(--space-2); }
+  .opt__txt p { color: var(--regolith-200); max-width: 46ch; }
+  .opt__txt p + p { margin-top: var(--space-2); color: var(--regolith-300); font-size: var(--text-small); }
+  .paper { background: #F5F6F7; border: 1px solid var(--regolith-700); width: 4.5rem; height: 3rem; display: grid; place-items: center; }
+  .paper svg { color: #0B0D10 !important; --neon: #0B0D10; --neon-2: #0B0D10; }
+
+  .av { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) minmax(0, 0.55fr) minmax(0, 1.2fr); gap: var(--grid-gutter); align-items: center; padding-block: var(--space-6); border-top: 1px solid var(--color-hairline); }
+  .av canvas { width: 100%; height: auto; aspect-ratio: 1; display: block; background: var(--void-900); border: 1px solid var(--color-hairline); }
+  .av__small { display: flex; gap: var(--space-4); align-items: center; }
+  .av__small canvas { border-radius: 50%; border: 0; }
+  .av__small .c96 { width: 96px; } .av__small .c48 { width: 48px; } .av__small .c32 { width: 32px; }
+  .intro { grid-column: 1 / -1; color: var(--regolith-200); max-width: 70ch; margin-bottom: var(--space-6); }
+  @media (max-width: 860px) {
+    .opt, .av { grid-template-columns: 1fr; }
+    .opt__key { font-size: var(--text-place); }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Reference: current mark -->
+    <symbol id="m-ref" viewBox="0 0 120 64">
+      <path fill="currentColor" d="M2 4h9l13 33.1L37 4h9L24 60zM74 4h9l13 33.1L109 4h9L96 60z"/>
+      <path style="fill:var(--neon)" d="M60 10l19.6 50H40.4z"/>
+      <circle cx="60" cy="43.3" r="4.5" style="fill:var(--void-900)"/>
+    </symbol>
+    <!-- A · Thalweg: on a survey map, contours crossing a valley fold into V's -->
+    <symbol id="m-a" viewBox="0 0 64 64">
+      <g fill="none" stroke-linejoin="miter" stroke-linecap="butt">
+        <path d="M27 8L32 16.9L37 8" stroke="currentColor" stroke-width="2.6"/>
+        <path d="M21 8L32 27.6L43 8" stroke="currentColor" stroke-width="2.6"/>
+        <path d="M13 8L32 41.9L51 8" stroke="currentColor" stroke-width="2.6"/>
+        <path d="M3.5 8L32 58.5L60.5 8" style="stroke:var(--neon)" stroke-width="5"/>
+      </g>
+    </symbol>
+    <!-- B · Bloc: the hero terrain as a tile -->
+    <symbol id="m-b" viewBox="0 0 64 64">
+      <path d="M4 34L32 50V60L4 44z" fill="currentColor" opacity=".42"/>
+      <path d="M32 50L60 34V44L32 60z" fill="currentColor" opacity=".22"/>
+      <path d="M4 34L32 18L60 34L32 50z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M9 36.8L17 30.5L22 32L33 13L39 22.5L44 20.5L55 31" fill="none" style="stroke:var(--neon)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="33" cy="13" r="3.2" style="fill:var(--neon)"/>
+    </symbol>
+    <!-- C · Reticle: the surveyor's crosshair, a V at the centre -->
+    <symbol id="m-c" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="23" fill="none" stroke="currentColor" stroke-width="2.4"/>
+      <g stroke="currentColor" stroke-width="2.4"><path d="M32 2v13M32 49v13M2 32h13M49 32h13"/></g>
+      <path d="M22.5 22.5L32 41L41.5 22.5" fill="none" style="stroke:var(--neon)" stroke-width="4.6" stroke-linejoin="miter"/>
+    </symbol>
+    <!-- D · Double V: the surveyed V (filled) and the V ahead (traced) -->
+    <symbol id="m-d" viewBox="0 0 64 64">
+      <path fill="currentColor" d="M1 6h9.6l11.6 31.6L33.8 6h9.6L22.2 60z"/>
+      <path fill="none" style="stroke:var(--neon)" stroke-width="2.6" stroke-linejoin="miter" d="M21.8 6h9.6l11.6 31.6L54.6 6h7.6L43 58.4z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="ruler">
+  <div class="wrap ruler__in">
+    <a class="ruler__title" href="index.html" aria-label="Retour au brand book">
+      <svg viewBox="0 0 120 64" aria-hidden="true" style="color:var(--regolith-100)"><use href="#m-ref"/></svg>
+      <span>Pistes · Monogramme &amp; avatar</span>
+    </a>
+    <div class="toggles" style="margin-left:auto">
+      <div class="seg" role="group" aria-label="Néon">
+        <button type="button" data-set-neon="acid" aria-pressed="true"><i style="background:#C2FF3D" aria-hidden="true"></i>Acide</button>
+        <button type="button" data-set-neon="amber" aria-pressed="false"><i style="background:#FFB020" aria-hidden="true"></i>Ambre</button>
+      </div>
+    </div>
+  </div>
+  <div class="ruler__ticks" aria-hidden="true"></div>
+</header>
+
+<main>
+  <section class="sec" aria-labelledby="h-mark">
+    <div class="wrap grid">
+      <div class="sec__head">
+        <h2 id="h-mark" class="region">Quatre pistes de monogramme</h2>
+        <p>Chaque piste est vue en grand, à 48, 24 et 16 px (favicon), en signature avec le nom, et en encre sur papier. La version actuelle est en dernier, pour comparer.</p>
+      </div>
+      <div style="grid-column:1/-1">
+        <div class="opt" data-mark="m-a">
+          <span class="opt__key">A</span>
+          <div class="opt__big"><svg aria-hidden="true"><use href="#m-a"/></svg></div>
+          <div class="opt__sizes"></div>
+          <div class="opt__txt"><h3 class="place">Thalweg</h3><p>Sur une carte, les courbes de niveau qui traversent une vallée se plient en V. Le monogramme est fait de courbes : quatre V emboîtés, la courbe maîtresse au néon.</p><p>Le plus cartographique et le plus discret. Une seule lettre : il signe « V » plutôt que « VV ».</p></div>
+        </div>
+        <div class="opt" data-mark="m-b">
+          <span class="opt__key">B</span>
+          <div class="opt__big"><svg aria-hidden="true"><use href="#m-b"/></svg></div>
+          <div class="opt__sizes"></div>
+          <div class="opt__txt"><h3 class="place">Bloc</h3><p>Le terrain du hero en miniature : une dalle isométrique, une crête au néon qui monte jusqu'à un sommet. Le logo et la page d'accueil racontent la même chose.</p><p>Le plus isométrique, dans l'esprit de ce que tu aimes. Moins lisible en dessous de 24 px, et sans initiales.</p></div>
+        </div>
+        <div class="opt" data-mark="m-c">
+          <span class="opt__key">C</span>
+          <div class="opt__big"><svg aria-hidden="true"><use href="#m-c"/></svg></div>
+          <div class="opt__sizes"></div>
+          <div class="opt__txt"><h3 class="place">Réticule</h3><p>Le viseur du géomètre, avec un V au néon en son centre : le point visé, celui vers lequel on mène. « LeadOn » devient littéral.</p><p>Très lisible en favicon et en avatar rond. Le plus « interface », le plus HUD.</p></div>
+        </div>
+        <div class="opt" data-mark="m-d">
+          <span class="opt__key">D</span>
+          <div class="opt__big"><svg aria-hidden="true"><use href="#m-d"/></svg></div>
+          <div class="opt__sizes"></div>
+          <div class="opt__txt"><h3 class="place">Double V</h3><p>Valentin Virot en deux V entrelacés : le premier plein (le terrain relevé), le second tracé au néon (celui qui reste à ouvrir).</p><p>Le plus typographique, le plus proche d'un monogramme classique. Garde les deux initiales.</p></div>
+        </div>
+        <div class="opt opt--ref" data-mark="m-ref" data-wide="1">
+          <span class="opt__key">Actuel</span>
+          <div class="opt__big"><svg aria-hidden="true" viewBox="0 0 120 64" style="width:58%"><use href="#m-ref"/></svg></div>
+          <div class="opt__sizes"></div>
+          <div class="opt__txt"><h3 class="place">Repère géodésique</h3><p>Deux V autour d'un triangle géodésique, pour comparaison.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--panel" aria-labelledby="h-av">
+    <div class="wrap grid">
+      <div class="sec__head">
+        <h2 id="h-av" class="region">Quatre traitements d'avatar</h2>
+        <p>Tous calculés à partir de ta vraie photo, le ciel et le champ de colza basculés dans la nuit. Vus en grand puis en rond à 96, 48 et 32 px, les tailles réelles de GitHub, LinkedIn et des commentaires.</p>
+      </div>
+      <div style="grid-column:1/-1" id="avatars">
+        <div class="av" data-av="duo">
+          <span class="opt__key">1</span>
+          <canvas width="480" height="480" aria-label="Portrait en bichromie néon" role="img"></canvas>
+          <div class="av__small"><canvas class="c96" width="192" height="192" aria-hidden="true"></canvas><canvas class="c48" width="96" height="96" aria-hidden="true"></canvas><canvas class="c32" width="64" height="64" aria-hidden="true"></canvas></div>
+          <div class="opt__txt"><h3 class="place">Bichromie néon</h3><p>La photo passe en deux tons, nuit et néon, avec un gris régolithe entre les deux. Le visage reste parfaitement reconnaissable.</p><p>Le plus sûr : marche partout, y compris là où l'on recrute.</p></div>
+        </div>
+        <div class="av" data-av="dither">
+          <span class="opt__key">2</span>
+          <canvas width="480" height="480" aria-label="Portrait tramé en pixels néon" role="img"></canvas>
+          <div class="av__small"><canvas class="c96" width="192" height="192" aria-hidden="true"></canvas><canvas class="c48" width="96" height="96" aria-hidden="true"></canvas><canvas class="c32" width="64" height="64" aria-hidden="true"></canvas></div>
+          <div class="opt__txt"><h3 class="place">Tramage 1 bit</h3><p>Une trame ordonnée, comme sur les premiers écrans et les images transmises par les sondes : chaque pixel est soit éteint, soit néon.</p><p>Le plus rétro-cyber. Reconnaissable de près, plus abstrait en tout petit.</p></div>
+        </div>
+        <div class="av" data-av="scan">
+          <span class="opt__key">3</span>
+          <canvas width="480" height="480" aria-label="Portrait en lignes de balayage néon" role="img"></canvas>
+          <div class="av__small"><canvas class="c96" width="192" height="192" aria-hidden="true"></canvas><canvas class="c48" width="96" height="96" aria-hidden="true"></canvas><canvas class="c32" width="64" height="64" aria-hidden="true"></canvas></div>
+          <div class="opt__txt"><h3 class="place">Lignes de balayage</h3><p>Le visage dessiné par des lignes horizontales dont l'épaisseur suit la lumière, comme le laser qui balaie le terrain du hero.</p><p>Fait le lien direct avec l'animation du site. Très graphique en grand.</p></div>
+        </div>
+        <div class="av" data-av="frame">
+          <span class="opt__key">4</span>
+          <canvas width="480" height="480" aria-label="Photo cadrée dans un anneau de relevé néon" role="img"></canvas>
+          <div class="av__small"><canvas class="c96" width="192" height="192" aria-hidden="true"></canvas><canvas class="c48" width="96" height="96" aria-hidden="true"></canvas><canvas class="c32" width="64" height="64" aria-hidden="true"></canvas></div>
+          <div class="opt__txt"><h3 class="place">Photo cadrée</h3><p>La vraie photo, en couleur, fond passé dans la nuit, dans un anneau gradué au néon. La marque est dans le cadre, pas sur le visage.</p><p>Le plus professionnel : une seule image pour LinkedIn, GitHub et le CV.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  const root = document.documentElement;
+  const css = n => getComputedStyle(root).getPropertyValue(n).trim();
+  const $$ = s => Array.from(document.querySelectorAll(s));
+
+  /* ---------- Marks: sizes, lockup, paper ---------- */
+  $$('.opt').forEach(row => {
+    const id = row.dataset.mark, wide = row.dataset.wide;
+    const vb = wide ? '0 0 120 64' : '0 0 64 64';
+    const w = s => (wide ? Math.round(s * 1.875) : s);
+    const box = row.querySelector('.opt__sizes');
+    const use = (size, extra) => '<svg viewBox="' + vb + '" width="' + w(size) + '" height="' + size + '" aria-hidden="true"' + (extra || '') + '><use href="#' + id + '"/></svg>';
+    box.innerHTML =
+      '<div class="row">' + use(48) + use(24) + '<span class="tile" style="width:' + (w(16) + 8) + 'px;height:24px">' + use(16) + '</span><span class="paper">' + use(28) + '</span></div>' +
+      '<div class="row lock"><svg viewBox="' + vb + '" aria-hidden="true"' + (wide ? '' : ' style="width:2.4rem"') + '><use href="#' + id + '"/></svg><div><div class="lu-name">Valentin Virot</div><div class="lu-handle">dit LeadOn</div></div></div>';
+  });
+
+  /* ---------- Avatars ---------- */
+  const hex = h => { const n = parseInt(h.replace('#', ''), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+  const lerp = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+  const smooth = (e0, e1, x) => { const u = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return u * u * (3 - 2 * u); };
+  let photo = null;
+
+  // source pixels at size S, plus a soft background mask (sky + rapeseed field)
+  function source(S) {
+    const c = document.createElement('canvas'); c.width = c.height = S;
+    const x = c.getContext('2d', { willReadFrequently: true });
+    const iw = photo.naturalWidth, ih = photo.naturalHeight, side = Math.min(iw, ih) * 0.64;
+    const sx = Math.max(0, iw * 0.47 - side / 2), sy = Math.max(0, ih * 0.32 - side * 0.42);
+    x.drawImage(photo, sx, sy, side, side, 0, 0, S, S);
+    const d = x.getImageData(0, 0, S, S).data;
+    const L = new Float32Array(S * S), M = new Float32Array(S * S);
+    for (let i = 0; i < S * S; i++) {
+      const r = d[i * 4], g = d[i * 4 + 1], b = d[i * 4 + 2];
+      L[i] = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+      const yy = (sy + Math.floor(i / S) / S * side) / ih;           // position in the full photo
+      const sky = smooth(12, 40, (g + b) / 2 - r) * smooth(190, 230, g) * (1 - smooth(0.52, 0.6, yy));
+      const field = smooth(50, 100, Math.min(r, g) - b);
+      M[i] = Math.max(sky, field);
+    }
+    // close small holes in the mask with a 3x3 max then min
+    const blur = (A, f) => { const B = new Float32Array(S * S); for (let y = 0; y < S; y++) for (let xx = 0; xx < S; xx++) { let v = A[y * S + xx]; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const yy = y + dy, x2 = xx + dx; if (yy < 0 || x2 < 0 || yy >= S || x2 >= S) continue; v = f(v, A[yy * S + x2]); } B[y * S + xx] = v; } return B; };
+    const Mc = blur(blur(M, Math.min), Math.max);
+    return { S, d, L, M: Mc };
+  }
+
+  function duo(cv, src) {
+    const { S, L, M } = src, ctx = cv.getContext('2d');
+    const tmp = document.createElement('canvas'); tmp.width = tmp.height = S;
+    const img = tmp.getContext('2d').createImageData(S, S);
+    const night = hex('#0B0D10'), mid = hex('#4A525C'), neon = hex(css('--neon'));
+    for (let i = 0; i < S * S; i++) {
+      const t = Math.pow(L[i], 1.15) * (1 - M[i]);
+      const c = t < 0.5 ? lerp(night, mid, t / 0.5) : lerp(mid, neon, (t - 0.5) / 0.5);
+      img.data.set([c[0], c[1], c[2], 255], i * 4);
+    }
+    tmp.getContext('2d').putImageData(img, 0, 0);
+    ctx.imageSmoothingEnabled = true; ctx.drawImage(tmp, 0, 0, cv.width, cv.height);
+  }
+  const BAYER = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22, 3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21];
+  function dither(cv, src) {
+    const { S, L, M } = src, ctx = cv.getContext('2d');
+    const t = document.createElement('canvas'); t.width = t.height = S;
+    const tx = t.getContext('2d'), img = tx.createImageData(S, S);
+    const night = hex('#0B0D10'), neon = hex(css('--neon'));
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+      const i = y * S + x, v = Math.pow(L[i], 1.2) * (1 - M[i]);
+      const on = v > (BAYER[(y % 8) * 8 + (x % 8)] + 0.5) / 64;
+      img.data.set(on ? [neon[0], neon[1], neon[2], 255] : [night[0], night[1], night[2], 255], i * 4);
+    }
+    tx.putImageData(img, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(t, 0, 0, cv.width, cv.height);
+  }
+  function scan(cv, src) {
+    const { S, L, M } = src, ctx = cv.getContext('2d'), W = cv.width;
+    ctx.fillStyle = '#0B0D10'; ctx.fillRect(0, 0, W, W);
+    ctx.fillStyle = css('--neon');
+    const rows = Math.max(16, Math.round(W / 7)), step = W / rows, k = W / S;
+    for (let r = 0; r < rows; r++) {
+      const yc = (r + 0.5) * step, j = Math.min(S - 1, Math.floor(yc / k));
+      ctx.beginPath();
+      const top = [], bot = [];
+      for (let x = 0; x <= S; x++) {
+        const i = j * S + Math.min(S - 1, x), v = Math.pow(L[i], 1.1) * (1 - M[i]);
+        const h = Math.max(0, v * step * 0.92);
+        top.push([x * k, yc - h / 2]); bot.push([x * k, yc + h / 2]);
+      }
+      top.forEach((p, n) => (n ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])));
+      bot.reverse().forEach(p => ctx.lineTo(p[0], p[1]));
+      ctx.closePath(); ctx.fill();
+    }
+  }
+  function frame(cv, src) {
+    const { S, d, M } = src, ctx = cv.getContext('2d'), W = cv.width;
+    const t = document.createElement('canvas'); t.width = t.height = S;
+    const tx = t.getContext('2d'), img = tx.createImageData(S, S), night = hex('#0B0D10');
+    for (let i = 0; i < S * S; i++) {
+      const g = 0.2126 * d[i * 4] + 0.7152 * d[i * 4 + 1] + 0.0722 * d[i * 4 + 2];
+      const col = [0, 1, 2].map(c => d[i * 4 + c] * 0.82 + g * 0.18); // slight desaturation
+      const c = lerp(col, night, M[i]);
+      img.data.set([c[0], c[1], c[2], 255], i * 4);
+    }
+    tx.putImageData(img, 0, 0);
+    ctx.fillStyle = '#0B0D10'; ctx.fillRect(0, 0, W, W);
+    const R = W * 0.4, cx = W / 2, cy = W / 2;
+    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
+    ctx.drawImage(t, cx - R, cy - R, 2 * R, 2 * R); ctx.restore();
+    const neon = css('--neon');
+    ctx.strokeStyle = neon; ctx.lineWidth = Math.max(1.5, W * 0.012);
+    ctx.beginPath(); ctx.arc(cx, cy, R + W * 0.02, -Math.PI / 2 + 0.22, Math.PI * 1.5 - 0.22); ctx.stroke();
+    if (W >= 160) {
+      ctx.strokeStyle = '#7C8590'; ctx.lineWidth = Math.max(1, W * 0.003);
+      for (let a = 0; a < 72; a++) {
+        const th = a / 72 * Math.PI * 2, r0 = R + W * 0.045, r1 = r0 + (a % 6 === 0 ? W * 0.03 : W * 0.014);
+        ctx.beginPath(); ctx.moveTo(cx + Math.cos(th) * r0, cy + Math.sin(th) * r0); ctx.lineTo(cx + Math.cos(th) * r1, cy + Math.sin(th) * r1); ctx.stroke();
+      }
+    }
+    ctx.fillStyle = neon;
+    ctx.beginPath(); ctx.moveTo(cx, cy - R - W * 0.005); ctx.lineTo(cx - W * 0.03, cy - R - W * 0.06); ctx.lineTo(cx + W * 0.03, cy - R - W * 0.06); ctx.closePath(); ctx.fill();
+  }
+  const RENDER = { duo, dither, scan, frame };
+  const RES = { duo: 240, dither: 0, scan: 160, frame: 360 };
+
+  function drawAvatars() {
+    if (!photo) return;
+    $$('.av').forEach(row => {
+      const kind = row.dataset.av;
+      row.querySelectorAll('canvas').forEach(cv => {
+        const res = kind === 'dither' ? Math.max(32, Math.round(cv.width / 4)) : Math.min(RES[kind], cv.width);
+        RENDER[kind](cv, source(res));
+      });
+    });
+  }
+  const img = new Image();
+  img.onload = () => { photo = img; drawAvatars(); };
+  img.src = 'assets/portrait.webp';
+
+  $$('[data-set-neon]').forEach(b => b.addEventListener('click', () => {
+    root.dataset.neon = b.dataset.setNeon;
+    $$('[data-set-neon]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    drawAvatars();
+  }));
+  $$('[data-set-neon]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.setNeon === (root.dataset.neon || 'acid'))));
+})();
+</script>
+</body>
+</html>

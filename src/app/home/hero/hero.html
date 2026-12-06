@@ -1,0 +1,139 @@
+<section
+  #hero
+  data-hero
+  class="relative grid min-h-[calc(100svh-3.25rem-8px)] grid-rows-[auto_1fr] overflow-hidden border-b border-hairline bg-[radial-gradient(120%_80%_at_70%_110%,var(--regolith-850),var(--void-900)_60%)] max-md:flex max-md:min-h-auto max-md:flex-col"
+  aria-labelledby="hero-name"
+>
+  <div
+    class="relative z-2 mx-auto grid w-full max-w-grid grid-cols-12 items-start gap-x-gutter gap-y-8 px-margin pt-[clamp(2rem,5vh,3.5rem)] pb-0 max-md:contents"
+  >
+    <div class="col-[1/span_8] grid gap-4 max-lg:col-[1/span_7] max-md:contents">
+      <h1
+        id="hero-name"
+        class="max-w-[12ch] text-massif leading-tight font-extrabold tracking-massif text-balance uppercase font-stretch-expanded max-md:order-1 max-md:mx-margin max-md:mt-8 max-md:mb-0"
+      >
+        Valentin Virot
+      </h1>
+      <p
+        class="max-w-[34ch] text-[clamp(1.15rem,1rem+0.8vw,1.6rem)] leading-[1.35] font-normal text-pretty text-neon-2 italic max-md:order-2 max-md:mx-margin max-md:mt-3"
+        i18n="@@hero.role"
+      >
+        Architecte technique certifié ServiceNow, expert IA et full-stack
+      </p>
+      <p
+        class="max-w-[50ch] text-lead leading-normal text-pretty text-regolith-200 max-md:order-5 max-md:mx-margin max-md:mt-0 max-md:mb-4"
+        i18n="@@hero.pitch"
+      >
+        Je conçois les plateformes ServiceNow de bout en bout, j'y fais atterrir l'IA, d'Otto aux
+        meilleurs modèles du marché, et je code encore ce que je dessine.
+        <strong class="font-demibold text-regolith-100"
+          >Lauréat du Hackathon IA ServiceNow 2026, speaker au World Forum Paris 2026.</strong
+        >
+      </p>
+      <p
+        class="flex flex-wrap gap-x-6 gap-y-2 text-small font-semibold tracking-label text-pretty text-regolith-300 uppercase font-stretch-condensed max-md:order-6 max-md:mx-margin max-md:mt-0 max-md:mb-12"
+      >
+        <span
+          class="before:mr-2 before:inline-block before:size-2 before:bg-neon before:align-[0.05em]"
+          >Innovation Lab Manager · Yunit</span
+        >
+        <span>France</span>
+        <span i18n="@@hero.open">Ouvert aux opportunités</span>
+      </p>
+    </div>
+
+    <aside
+      appCartouche
+      survey
+      class="col-[9/span_4] max-lg:col-[8/span_5] max-md:order-4 max-md:mx-[calc(var(--grid-margin)+4px)] max-md:mt-0 max-md:mb-8 max-md:max-w-md"
+      i18n-aria-label="@@hero.cartoucheLabel"
+      aria-label="Cartouche : contact et CV"
+    ></aside>
+  </div>
+
+  <div
+    #terrain
+    class="pointer-events-none relative z-3 -mt-[clamp(2rem,8vh,6rem)] min-h-[clamp(300px,50vh,560px)] max-md:order-3 max-md:mt-0 max-md:min-h-[360px]"
+  >
+    <canvas
+      #canvas
+      class="absolute inset-0 size-full max-md:h-[calc(100%-5.25rem)]"
+      aria-hidden="true"
+    ></canvas>
+    <div
+      class="absolute inset-0 max-md:bottom-21"
+      role="group"
+      i18n-aria-label="@@hero.pinsLabel"
+      aria-label="Repères de carrière sur le terrain, de 2020 à aujourd'hui"
+    >
+      <!-- Tagged pins carry the main milestones, stakes the others (see hero.ts). Event pins hang
+           below the ridge. Pins start hidden and unfocusable: the scan reveals them once the terrain is drawn. -->
+      @for (milestone of pins; track milestone.code; let i = $index) {
+        <button
+          #pin
+          type="button"
+          tabindex="-1"
+          class="group pointer-events-none absolute grid -translate-x-1/2 -translate-y-full cursor-pointer justify-items-center text-regolith-100 opacity-0 hover:z-10 focus-visible:z-10 focus-visible:outline-none aria-pressed:z-10 data-dot:pointer-events-auto data-dot:px-2.5 data-hang:-translate-y-[3px] data-stake:pointer-events-auto data-stake:px-2.5"
+          [attr.data-stake]="milestone.pin ? null : ''"
+          [attr.aria-pressed]="selected() === milestone"
+          [attr.aria-label]="milestone.ym + ', ' + milestone.code + ' : ' + milestone.label"
+          (mouseenter)="select(milestone)"
+          (focus)="select(milestone)"
+          (click)="select(milestone)"
+          (keydown)="moveFocus($event, i)"
+        >
+          @if (milestone.pin) {
+            <span data-tag [class]="tone(milestone).tag">{{ milestone.code }}</span><span
+              [class]="tone(milestone).stem"
+            ></span
+            ><span [class]="tone(milestone).foot"></span>
+          } @else {
+            <span data-tag [class]="stake(milestone).tag">{{ milestone.code }}</span><span
+              [class]="stake(milestone).cap"
+            ></span
+            ><span [class]="stake(milestone).stem"></span>
+          }
+        </button>
+      }
+    </div>
+    <span
+      #unsurveyed
+      class="absolute z-2 -translate-x-1/2 bg-void-950 px-[0.4rem] py-[0.1rem] text-[0.9rem] whitespace-nowrap text-regolith-300 italic opacity-0 transition-opacity duration-200 ease-snap max-md:hidden"
+      i18n="@@hero.unsurveyed"
+      >terrain non relevé, à ouvrir</span
+    >
+    <div
+      class="pointer-events-auto absolute top-[calc(clamp(2rem,8vh,6rem)+var(--space-5))] right-margin z-3 w-76 border border-hairline bg-void-950 px-[0.8rem] py-[0.6rem] text-[0.85rem] leading-normal text-regolith-200 max-md:top-auto max-md:bottom-4 max-md:left-margin max-md:w-auto"
+      aria-live="polite"
+    >
+      @if (selected(); as milestone) {
+        <b class="block font-mono text-[0.75rem] font-medium text-neon"
+          >{{ milestone.ym }} · {{ milestone.code }}</b
+        >
+        {{ milestone.label }}
+        <span class="block font-mono text-[0.72rem] tracking-normal text-regolith-300 tabular-nums">
+          @if (milestone.planned) {
+            <ng-container i18n="@@hud.unsurveyed">non relevé</ng-container>
+          } @else {
+            <ng-container i18n="@@hud.alt"
+              >alt. {{ milestone.alt }}
+              {milestone.alt, plural, =1 {jalon} other {jalons}}</ng-container
+            >
+          }
+        </span>
+      } @else {
+        <b class="block font-mono text-[0.75rem] font-medium text-neon" i18n="@@hud.title"
+          >Relevé 2020 → {{ year }}</b
+        >
+        <ng-container i18n="@@hud.summary"
+          >{{ count }} jalons cumulés · sommet : Hackathon IA 2026</ng-container
+        >
+        <span
+          class="mt-[0.2rem] block text-[0.8rem] text-regolith-300 italic max-md:hidden"
+          i18n="@@hud.hint"
+          >Survolez ou tabulez les repères, ← → pour parcourir</span
+        >
+      }
+    </div>
+  </div>
+</section>

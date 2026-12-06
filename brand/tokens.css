@@ -1,0 +1,180 @@
+/* ==========================================================================
+   Valentin Virot · LeadOn — Design tokens "Relevé lunaire" (2027)
+   Copy-ready. Paths are relative to this file.
+   ========================================================================== */
+
+/* ---------- Type faces (self-hosted, OFL) ---------- */
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("fonts/archivo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("fonts/archivo-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: italic;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("fonts/archivo-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: italic;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("fonts/archivo-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Martian Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("fonts/martian-mono-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Martian Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("fonts/martian-mono-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  /* ---------- Primitive colours: lunar night survey ---------- */
+  /* Void & regolith (night side of the Moon, LRO-style greys, slightly cold) */
+  --void-950: #07080A;
+  --void-900: #0B0D10;   /* page ground */
+  --regolith-850: #12151A; /* panels */
+  --regolith-800: #1A1E24; /* raised panels, inputs */
+  --regolith-700: #2A3038; /* hairlines on dark */
+  --regolith-500: #4A525C;
+  --regolith-400: #7C8590;
+  --regolith-300: #9AA1A9; /* secondary text on void (7.3:1) */
+  --regolith-200: #C4C9CE;
+  --regolith-100: #E8EAEC; /* primary text on void (16:1) */
+  --regolith-50:  #F5F6F7; /* print / light applications */
+
+  /* Neons: one dominant, one secondary — swapped by [data-neon] */
+  --acid-400: #C2FF3D;   /* vert acide */
+  --acid-600: #8FCC12;
+  --acid-900: #2B3D05;
+  --amber-400: #FFB020;  /* ambre moniteur */
+  --amber-600: #D98A00;
+  --amber-900: #3D2700;
+  --alert-400: #FF5A47;  /* errors only */
+
+  /* ---------- Semantic colours ---------- */
+  --neon: var(--acid-400);
+  --neon-deep: var(--acid-600);
+  --neon-shadow: var(--acid-900);
+  --neon-2: var(--amber-400);
+  --neon-2-deep: var(--amber-600);
+
+  --color-ground: var(--void-900);
+  --color-panel: var(--regolith-850);
+  --color-raised: var(--regolith-800);
+  --color-hairline: var(--regolith-700);
+  --color-text: var(--regolith-100);
+  --color-text-muted: var(--regolith-300);
+  --color-text-faint: var(--regolith-400);
+  --color-accent: var(--neon);
+  --color-data: var(--neon-2);
+  --color-action: var(--neon);
+  --color-action-hover: #FFFFFF;
+  --color-on-action: var(--void-900);
+  --color-focus: var(--neon);
+  --color-selection: var(--neon);
+  --color-error: var(--alert-400);
+
+  /* Restrained neon glow: lines and marks only, never text blocks */
+  --glow-line: drop-shadow(0 0 3px color-mix(in srgb, var(--neon) 55%, transparent));
+  --glow-mark: 0 0 0 1px color-mix(in srgb, var(--neon) 30%, transparent), 0 6px 24px -8px color-mix(in srgb, var(--neon) 45%, transparent);
+
+  /* ---------- Typography ---------- */
+  --font-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, "Cascadia Mono", monospace;
+
+  /* Width axis carries hierarchy, the way map lettering does */
+  --stretch-massif: 125%;  /* montes: wide, tracked capitals */
+  --stretch-region: 112%;  /* section titles */
+  --stretch-text: 100%;    /* reading text */
+  --stretch-label: 75%;    /* condensed labels, legends */
+
+  --text-massif: clamp(2.6rem, 1.2rem + 4.6vw, 5.25rem);
+  --text-region: clamp(1.9rem, 1.2rem + 2.4vw, 3.25rem);
+  --text-place: clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem);
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-spot: 0.75rem;     /* mono: dates, codes, coordinates */
+
+  --leading-tight: 1.02;
+  --leading-snug: 1.2;
+  --leading-body: 1.6;
+  --tracking-massif: 0.06em;
+  --tracking-label: 0.1em;
+
+  /* ---------- Space: 4px base ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  /* ---------- Carroyage (grid) ---------- */
+  --grid-columns: 12;
+  --grid-gutter: clamp(1rem, 0.6rem + 1.4vw, 2rem);
+  --grid-margin: clamp(1.25rem, 0.5rem + 3.5vw, 4rem);
+  --grid-max: 90rem;
+  --measure: 68ch;
+
+  /* ---------- Lines ---------- */
+  --line-hair: 1px;
+  --line-index: 2px;      /* index contour: every fifth line */
+  --line-rule: 2px;       /* cartouche double rule */
+  --radius-none: 0;
+  --radius-marker: 2px;
+
+  /* ---------- Depth ---------- */
+  --shadow-cartouche: 0 24px 48px -20px rgb(0 0 0 / 0.7), 0 2px 6px rgb(0 0 0 / 0.4);
+
+  /* ---------- Motion ---------- */
+  --ease-survey: cubic-bezier(0.16, 1, 0.3, 1);  /* expo-out */
+  --ease-snap: cubic-bezier(0.2, 0, 0, 1);
+  --dur-instant: 120ms;
+  --dur-quick: 200ms;
+  --dur-move: 420ms;
+  --dur-scan: 1800ms;     /* terrain scan-in, once per page */
+}
+
+/* Neon variant B: amber dominant, acid green secondary */
+[data-neon="amber"] {
+  --neon: var(--amber-400);
+  --neon-deep: var(--amber-600);
+  --neon-shadow: var(--amber-900);
+  --neon-2: var(--acid-400);
+  --neon-2-deep: var(--acid-600);
+}

@@ -1,0 +1,20 @@
+<div id="content">
+  <app-hero />
+  <!-- Prerendered at build time, the sections below the fold only hydrate as they scroll into view:
+       their code loads separately and does not delay the first screen. -->
+  @defer (hydrate on viewport) {
+    <app-about />
+  }
+  @defer (hydrate on viewport) {
+    <app-certifications />
+  }
+  @defer (hydrate on viewport) {
+    <app-itinerary />
+  }
+  @defer (hydrate on viewport) {
+    <app-projects />
+  }
+  @defer (hydrate on viewport) {
+    <app-contact />
+  }
+</div>

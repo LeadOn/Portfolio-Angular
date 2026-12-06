@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "brand/index.html"
+        ],
+        "createdAt": "2026-12-05T12:11:01.134Z",
+        "reason": "Agent: flagged rows are hairline-ruled list rows and sections with padding-block 0.85rem-8rem; verified in 1440 and 390 renders, the static check reports them flush"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "brand/identity-exploration.html"
+        ],
+        "createdAt": "2026-12-05T12:35:40.919Z",
+        "reason": "Agent: .opt/.av rows and sections carry padding-block 32px or more; verified at 1440 and 390, the static check reports them flush"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "brand/index.html"
+        ],
+        "createdAt": "2026-12-05T12:46:45.834Z",
+        "reason": "Agent: only hit is the SVG construction plate's .gtext, sized in viewBox user units (2.2-4.2); measured rendered 12-15.6px from 390 to 1920px wide"
+      }
+    ]
+  }
+}

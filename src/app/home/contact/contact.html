@@ -1,0 +1,27 @@
+<section appSection sheet="E1" id="contact" aria-labelledby="h-contact">
+  <div class="col-[1/span_7] grid content-start gap-6 max-lg:col-span-full">
+    <h2
+      id="h-contact"
+      class="text-region leading-[1.05] font-bold tracking-[-0.01em] text-balance font-stretch-112% [&_em]:text-neon [&_em]:not-italic"
+      i18n="@@contact.title"
+    >
+      Une plateforme à cartographier ? <em>Ouvrons la voie.</em>
+    </h2>
+    <p class="max-w-[50ch] text-lead text-pretty text-regolith-200" i18n="@@contact.body">
+      Architecture ServiceNow, IA (Otto et solutions du marché), intégrations .NET et Azure :
+      écrivez-moi, je réponds personnellement.
+    </p>
+    <a
+      class="text-[clamp(1.15rem,0.9rem+1.3vw,1.9rem)] font-bold wrap-anywhere text-regolith-100 font-stretch-112% underline decoration-1 underline-offset-[0.22em] hover:text-neon hover:decoration-2"
+      [href]="'mailto:' + profile.email"
+      >{{ profile.email }}</a
+    >
+  </div>
+
+  <aside
+    appCartouche
+    class="col-[9/span_4] self-start max-lg:col-span-full max-lg:mt-12 max-lg:max-w-md"
+    i18n-aria-label="@@contact.cartoucheLabel"
+    aria-label="Cartouche : CV et profils"
+  ></aside>
+</section>

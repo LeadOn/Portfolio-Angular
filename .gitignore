@@ -266,3 +266,9 @@ $RECYCLE.BIN/
 *.lnk
 
 # End of https://www.toptal.com/developers/gitignore/api/windows,linux,macos,visualstudiocode,angular,node
+# Local tooling
+/out-tsc/
+.playwright-mcp/
+.claude/settings.local.json
+.impeccable/hook.cache.json
+.claude/launch.json

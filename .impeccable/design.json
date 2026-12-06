@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T00:00:00Z",
+  "title": "Design System: Relevé lunaire",
+  "extensions": {
+    "colorMeta": {
+      "void-950": { "role": "neutral", "displayName": "Deep Void", "canonical": "#07080A", "tonalRamp": ["#020203", "#07080A", "#0B0D10", "#12151A", "#1A1E24", "#2A3038", "#4A525C", "#7C8590"] },
+      "void-900": { "role": "neutral", "displayName": "Lunar Night", "canonical": "#0B0D10", "tonalRamp": ["#07080A", "#0B0D10", "#12151A", "#1A1E24", "#2A3038", "#4A525C", "#7C8590", "#9AA1A9"] },
+      "regolith-850": { "role": "neutral", "displayName": "Regolith Panel", "canonical": "#12151A", "tonalRamp": ["#12151A", "#1A1E24", "#2A3038", "#4A525C", "#7C8590", "#9AA1A9", "#C4C9CE", "#E8EAEC"] },
+      "regolith-800": { "role": "neutral", "displayName": "Regolith Field", "canonical": "#1A1E24", "tonalRamp": ["#12151A", "#1A1E24", "#2A3038", "#4A525C", "#7C8590", "#9AA1A9", "#C4C9CE", "#E8EAEC"] },
+      "regolith-700": { "role": "neutral", "displayName": "Regolith Hairline", "canonical": "#2A3038", "tonalRamp": ["#12151A", "#1A1E24", "#2A3038", "#4A525C", "#7C8590", "#9AA1A9", "#C4C9CE", "#E8EAEC"] },
+      "regolith-500": { "role": "neutral", "displayName": "Regolith Rule", "canonical": "#4A525C", "tonalRamp": ["#12151A", "#1A1E24", "#2A3038", "#4A525C", "#7C8590", "#9AA1A9", "#C4C9CE", "#E8EAEC"] },
+      "regolith-400": { "role": "neutral", "displayName": "Regolith Faint", "canonical": "#7C8590", "tonalRamp": ["#12151A", "#1A1E24", "#2A3038", "#4A525C", "#7C8590", "#9AA1A9", "#C4C9CE", "#E8EAEC"] },
+      "regolith-300": { "role": "neutral", "displayName": "Regolith Muted", "canonical": "#9AA1A9", "tonalRamp": ["#12151A", "#1A1E24", "#2A3038", "#4A525C", "#7C8590", "#9AA1A9", "#C4C9CE", "#E8EAEC"] },
+      "regolith-200": { "role": "neutral", "displayName": "Regolith Text", "canonical": "#C4C9CE", "tonalRamp": ["#12151A", "#1A1E24", "#2A3038", "#4A525C", "#7C8590", "#9AA1A9", "#C4C9CE", "#E8EAEC"] },
+      "regolith-100": { "role": "neutral", "displayName": "Regolith Bright", "canonical": "#E8EAEC", "tonalRamp": ["#12151A", "#1A1E24", "#2A3038", "#4A525C", "#7C8590", "#9AA1A9", "#C4C9CE", "#E8EAEC"] },
+      "regolith-50": { "role": "neutral", "displayName": "Paper", "canonical": "#F5F6F7", "tonalRamp": ["#1A1E24", "#2A3038", "#4A525C", "#7C8590", "#9AA1A9", "#C4C9CE", "#E8EAEC", "#F5F6F7"] },
+      "acid-400": { "role": "primary", "displayName": "Acid Phosphor (neon A, default, pending decision)", "canonical": "#C2FF3D", "tonalRamp": ["#1A2603", "#2B3D05", "#4F7008", "#8FCC12", "#A9E82A", "#C2FF3D", "#DAFF8A", "#EFFFCC"] },
+      "acid-600": { "role": "primary", "displayName": "Acid Deep", "canonical": "#8FCC12", "tonalRamp": ["#1A2603", "#2B3D05", "#4F7008", "#8FCC12", "#A9E82A", "#C2FF3D", "#DAFF8A", "#EFFFCC"] },
+      "acid-900": { "role": "primary", "displayName": "Acid Shadow", "canonical": "#2B3D05", "tonalRamp": ["#1A2603", "#2B3D05", "#4F7008", "#8FCC12", "#A9E82A", "#C2FF3D", "#DAFF8A", "#EFFFCC"] },
+      "amber-400": { "role": "primary", "displayName": "Monitor Amber (neon B, pending decision; secondary neon under A)", "canonical": "#FFB020", "tonalRamp": ["#241700", "#3D2700", "#7A4F00", "#D98A00", "#F09D0A", "#FFB020", "#FFCE73", "#FFEBC7"] },
+      "amber-600": { "role": "primary", "displayName": "Amber Deep", "canonical": "#D98A00", "tonalRamp": ["#241700", "#3D2700", "#7A4F00", "#D98A00", "#F09D0A", "#FFB020", "#FFCE73", "#FFEBC7"] },
+      "amber-900": { "role": "primary", "displayName": "Amber Shadow", "canonical": "#3D2700", "tonalRamp": ["#241700", "#3D2700", "#7A4F00", "#D98A00", "#F09D0A", "#FFB020", "#FFCE73", "#FFEBC7"] },
+      "alert-400": { "role": "tertiary", "displayName": "Alert Ember", "canonical": "#FF5A47", "tonalRamp": ["#3D0E09", "#6B1A12", "#A8291C", "#E0402F", "#FF5A47", "#FF8577", "#FFB3AA", "#FFE0DC"] },
+      "light-up": { "role": "neutral", "displayName": "Light-up White (primary hover only)", "canonical": "#FFFFFF", "tonalRamp": ["#2A3038", "#4A525C", "#7C8590", "#9AA1A9", "#C4C9CE", "#E8EAEC", "#F5F6F7", "#FFFFFF"] }
+    },
+    "semanticColors": {
+      "note": "Components bind to semantic variables in brand/tokens.css. --neon / --neon-2 swap with html[data-neon=\"amber\"]. The A/B is open: do not treat either as final.",
+      "variantA_acid_default": { "--neon": "#C2FF3D", "--neon-deep": "#8FCC12", "--neon-shadow": "#2B3D05", "--neon-2": "#FFB020", "--neon-2-deep": "#D98A00" },
+      "variantB_amber": { "--neon": "#FFB020", "--neon-deep": "#D98A00", "--neon-shadow": "#3D2700", "--neon-2": "#C2FF3D", "--neon-2-deep": "#8FCC12" },
+      "roles": { "--color-ground": "void-900", "--color-panel": "regolith-850", "--color-raised": "regolith-800", "--color-hairline": "regolith-700", "--color-text": "regolith-100", "--color-text-muted": "regolith-300", "--color-text-faint": "regolith-400", "--color-accent": "--neon", "--color-data": "--neon-2", "--color-action": "--neon", "--color-action-hover": "#FFFFFF", "--color-on-action": "void-900", "--color-focus": "--neon", "--color-error": "alert-400" }
+    },
+    "typographyMeta": {
+      "massif": { "displayName": "Mons (massif)", "purpose": "The name only: hero, banner, badge, CV head. Wide tracked capitals, uppercase, max 12ch." },
+      "region": { "displayName": "Région", "purpose": "Section titles." },
+      "place": { "displayName": "Lieu-dit", "purpose": "Sub-headings, component names, caption titles." },
+      "mare": { "displayName": "Mare", "purpose": "Italic secondary voice: role line, handle, subtitles; secondary neon on dark, regolith-500 on paper." },
+      "lead": { "displayName": "Lead", "purpose": "Hero positioning sentence, max 50ch." },
+      "body": { "displayName": "Texte courant", "purpose": "Running text, regolith-200 on void, max 68ch." },
+      "label": { "displayName": "Légende", "purpose": "Uppercase condensed: navigation, chips, cartouche keys, legend captions, status lines. Never an eyebrow above a heading." },
+      "spot": { "displayName": "Spot height", "purpose": "Martian Mono for codes, dates, coordinates, measurements and token names only." }
+    },
+    "widthAxis": [
+      { "name": "stretch-massif", "value": "125%" },
+      { "name": "stretch-region", "value": "112%" },
+      { "name": "stretch-text", "value": "100%" },
+      { "name": "stretch-label", "value": "75%" }
+    ],
+    "shadows": [
+      { "name": "shadow-cartouche", "value": "0 24px 48px -20px rgb(0 0 0 / 0.7), 0 2px 6px rgb(0 0 0 / 0.4)", "purpose": "The cartouche and the fixed legend only: the boxes that sit on the sheet." },
+      { "name": "glow-line", "value": "drop-shadow(0 0 3px color-mix(in srgb, var(--neon) 55%, transparent))", "purpose": "CSS filter on pin stems and feet. Canvas uses the same 3-4px neon blur at 55% on index contours, crater rims, year lines and the terrain front edge. Lines and marks only, never text." }
+    ],
+    "lines": [
+      { "name": "line-hair", "value": "1px", "purpose": "Structure: row and section dividers, frames." },
+      { "name": "line-index", "value": "2px", "purpose": "Index rules: the regolith-200 top rule over lists, the current-nav underline." },
+      { "name": "line-rule", "value": "2px", "purpose": "Cartouche double rule (2px regolith-200 border + 1px regolith-500 outline at 3px offset)." }
+    ],
+    "motion": [
+      { "name": "ease-survey", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Expo-out deceleration: terrain scan, fixed legend, row openings." },
+      { "name": "ease-snap", "value": "cubic-bezier(0.2, 0, 0, 1)", "purpose": "Colour and state changes on controls." },
+      { "name": "dur-instant", "value": "120ms", "purpose": "Button press, FR/EN and neon toggles." },
+      { "name": "dur-quick", "value": "200ms", "purpose": "Hover, colour, pin readout." },
+      { "name": "dur-move", "value": "420ms", "purpose": "Fixed legend entry, row opening." },
+      { "name": "dur-scan", "value": "1800ms", "purpose": "Terrain scan-in, once per page; reduced motion shows the final state." }
+    ],
+    "grid": {
+      "columns": 12,
+      "gutter": "clamp(1rem, 0.6rem + 1.4vw, 2rem)",
+      "margin": "clamp(1.25rem, 0.5rem + 3.5vw, 4rem)",
+      "max": "90rem",
+      "measure": "68ch",
+      "timeScale": "1 column = 1 year, 2020 to 2031"
+    },
+    "breakpoints": [
+      { "name": "ruler-title-short", "value": "1520px" },
+      { "name": "md", "value": "1100px" },
+      { "name": "sm", "value": "860px" }
+    ],
+    "implementation": {
+      "status": "Shipped in the brand book and in the Angular 22 portfolio (Tailwind CSS v4 utilities only, theme mapped to brand/tokens.css).",
+      "themeSnippet": "brand/index.html #theme-code: @import tokens.css then @theme with --font-sans, --font-mono, --color-void, --color-panel, --color-field, --color-hairline, --color-regolith*, --color-paper, --color-neon: var(--neon), --color-neon-2: var(--neon-2), --color-alert, --ease-survey, --radius-marker.",
+      "assets": ["brand/assets/mark.svg", "brand/assets/mark-amber.svg", "brand/assets/mark-ink.svg", "brand/assets/mark-compact.svg", "brand/assets/portrait.webp", "brand/fonts/ (Archivo variable wdth 62-125, Martian Mono)", "brand/relief.js (terrain, isoTerrain, marching-squares contours, ridgeline portrait)"]
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Neon fill for the action that counts (CV download). Hover lights up to white.",
+      "html": "<a class=\"ds-btn\" href=\"#\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 2v9M4 7.5L8 11.5l4-4M3 14h10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"square\"/></svg>CV FR</a>",
+      "css": ".ds-btn { --b: var(--neon, #C2FF3D); display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 2.875rem; padding: 0.7rem 1.1rem; font-family: \"Archivo\", \"Helvetica Neue\", Arial, sans-serif; font-weight: 650; font-size: 0.95rem; line-height: 1.1; text-decoration: none; border: 2px solid var(--b); border-radius: 2px; background: var(--b); color: #0B0D10; cursor: pointer; transition: background-color 200ms cubic-bezier(0.2,0,0,1), border-color 200ms cubic-bezier(0.2,0,0,1), color 200ms cubic-bezier(0.2,0,0,1), transform 120ms cubic-bezier(0.2,0,0,1); } .ds-btn svg { width: 1rem; height: 1rem; flex: none; } .ds-btn:hover { --b: #FFFFFF; } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid var(--neon, #C2FF3D); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Regolith outline for contact; inverts on hover.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">Get in touch</a>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 2.875rem; padding: 0.7rem 1.1rem; font-family: \"Archivo\", \"Helvetica Neue\", Arial, sans-serif; font-weight: 650; font-size: 0.95rem; line-height: 1.1; text-decoration: none; border: 2px solid #C4C9CE; border-radius: 2px; background: transparent; color: #E8EAEC; cursor: pointer; transition: background-color 200ms cubic-bezier(0.2,0,0,1), border-color 200ms cubic-bezier(0.2,0,0,1), color 200ms cubic-bezier(0.2,0,0,1); } .ds-btn-secondary:hover { background: #E8EAEC; border-color: #E8EAEC; color: #0B0D10; } .ds-btn-secondary:active { transform: translateY(1px); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--neon, #C2FF3D); outline-offset: 3px; }"
+    },
+    {
+      "name": "Link Button",
+      "kind": "button",
+      "refersTo": "button-link",
+      "description": "Italic underlined link in the secondary neon for everything else.",
+      "html": "<a class=\"ds-btn-link\" href=\"#\">View on GitHub</a>",
+      "css": ".ds-btn-link { display: inline-flex; align-items: center; min-height: 2.875rem; padding: 0.7rem 0.2rem; font-family: \"Archivo\", \"Helvetica Neue\", Arial, sans-serif; font-style: italic; font-weight: 500; font-size: 0.95rem; color: var(--neon-2, #FFB020); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; transition: color 200ms cubic-bezier(0.2,0,0,1); } .ds-btn-link:hover { color: #E8EAEC; text-decoration-thickness: 2px; } .ds-btn-link:focus-visible { outline: 2px solid var(--neon, #C2FF3D); outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Visible label, regolith field, neon focus, error that names the fix.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-f1\">Email address</label><input id=\"ds-f1\" type=\"email\" placeholder=\"name@company.com\"><span class=\"ds-field-help\">Used only to reply to you.</span></div>",
+      "css": ".ds-field { display: grid; gap: 0.4rem; max-width: 26rem; font-family: \"Archivo\", \"Helvetica Neue\", Arial, sans-serif; color: #E8EAEC; } .ds-field label { font-weight: 600; font-size: 0.92rem; } .ds-field input { font: inherit; padding: 0.7rem 0.8rem; min-height: 2.875rem; border: 1px solid #4A525C; border-radius: 2px; background: #1A1E24; color: #E8EAEC; caret-color: var(--neon, #C2FF3D); } .ds-field input::placeholder { color: #7C8590; } .ds-field input:focus-visible { outline: 2px solid var(--neon, #C2FF3D); outline-offset: 1px; border-color: var(--neon, #C2FF3D); } .ds-field input[aria-invalid=\"true\"] { border: 2px solid #FF5A47; } .ds-field-help { font-size: 0.85rem; color: #9AA1A9; }"
+    },
+    {
+      "name": "Sheet Ruler Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Condensed uppercase legend links; neon underline marks the current section.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"true\">Itinerary</a><a href=\"#\">Works</a><a href=\"#\">Certifications</a><a href=\"#\">Contact</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 0.25rem; background: #07080A; border-bottom: 1px solid #2A3038; padding: 0 0.75rem; } .ds-nav a { display: block; padding: 0.7rem 0.6rem; text-decoration: none; color: #9AA1A9; font-family: \"Archivo\", \"Helvetica Neue\", Arial, sans-serif; font-stretch: 75%; font-weight: 600; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.1em; border-bottom: 2px solid transparent; transition: color 200ms cubic-bezier(0.2,0,0,1), border-color 200ms cubic-bezier(0.2,0,0,1); } .ds-nav a:hover { color: #E8EAEC; } .ds-nav a[aria-current=\"true\"] { color: #E8EAEC; border-bottom-color: var(--neon, #C2FF3D); } .ds-nav a:focus-visible { outline: 2px solid var(--neon, #C2FF3D); outline-offset: 3px; }"
+    },
+    {
+      "name": "Layer Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Square outlined tags as map layers: neon (platform), secondary neon (engineering), plain (other).",
+      "html": "<div class=\"ds-chips\"><span class=\"ds-chip\">ServiceNow</span><span class=\"ds-chip ds-chip--2\">C# / .NET</span><span class=\"ds-chip ds-chip--plain\">Kubernetes</span></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; } .ds-chip { font-family: \"Archivo\", \"Helvetica Neue\", Arial, sans-serif; font-stretch: 75%; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.75rem; padding: 0.3rem 0.6rem; border: 1px solid var(--neon, #C2FF3D); color: var(--neon, #C2FF3D); } .ds-chip--2 { border-color: var(--neon-2, #FFB020); color: var(--neon-2, #FFB020); } .ds-chip--plain { border-color: #4A525C; color: #C4C9CE; }"
+    },
+    {
+      "name": "Cartouche",
+      "kind": "card",
+      "refersTo": "cartouche",
+      "description": "The map's title block: double rule, mark, wide-caps name, italic handle, key/value list, actions.",
+      "html": "<aside class=\"ds-cartouche\"><div class=\"ds-cartouche-head\"><svg viewBox=\"0 0 120 64\" aria-hidden=\"true\"><path fill=\"#E8EAEC\" d=\"M2 4h9l13 33.1L37 4h9L24 60zM74 4h9l13 33.1L109 4h9L96 60z\"/><path fill=\"var(--neon, #C2FF3D)\" d=\"M60 10l19.6 50H40.4z\"/><circle cx=\"60\" cy=\"43.3\" r=\"4.5\" fill=\"#0B0D10\"/></svg><div><div class=\"ds-cartouche-name\">Valentin Virot</div><div class=\"ds-cartouche-handle\">aka LeadOn</div></div></div><dl><dt>Role</dt><dd>CTA ServiceNow</dd><dt>Surveyed</dt><dd class=\"ds-cote\">2020 → 2026</dd></dl></aside>",
+      "css": ".ds-cartouche { max-width: 24rem; margin: 4px; background: #12151A; color: #E8EAEC; border: 2px solid #C4C9CE; outline: 1px solid #4A525C; outline-offset: 3px; box-shadow: 0 24px 48px -20px rgb(0 0 0 / 0.7), 0 2px 6px rgb(0 0 0 / 0.4); font-family: \"Archivo\", \"Helvetica Neue\", Arial, sans-serif; } .ds-cartouche-head { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.5rem; border-bottom: 1px solid #4A525C; } .ds-cartouche-head svg { width: 3.5rem; flex: none; } .ds-cartouche-name { font-stretch: 112%; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.1; font-size: 1.02rem; } .ds-cartouche-handle { font-style: italic; color: var(--neon-2, #FFB020); font-size: 0.92rem; } .ds-cartouche dl { margin: 0; display: grid; grid-template-columns: auto 1fr; } .ds-cartouche dt, .ds-cartouche dd { margin: 0; padding: 0.45rem 1.5rem; border-bottom: 1px solid #2A3038; } .ds-cartouche dt { font-stretch: 75%; font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: #9AA1A9; padding-right: 0; } .ds-cartouche dd { font-size: 0.9rem; text-align: right; } .ds-cote { font-family: \"Martian Mono\", ui-monospace, monospace; font-size: 0.75rem; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Benchmark Row",
+      "kind": "custom",
+      "refersTo": "benchmark-code",
+      "description": "A certification as a survey benchmark: geodetic symbol, boxed mono code, title, mono date. Replaces the badge wall.",
+      "html": "<ul class=\"ds-bm\"><li class=\"ds-bm-row\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"var(--neon, #C2FF3D)\" d=\"M12 3l9.2 17H2.8z\"/><circle cx=\"12\" cy=\"14.4\" r=\"2.1\" fill=\"#0B0D10\"/></svg><span class=\"ds-bm-code\">CTA</span><span class=\"ds-bm-t\">Certified Technical Architect<small>ServiceNow</small></span><time>2025-06</time></li><li class=\"ds-bm-row is-planned\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"#7C8590\" stroke-width=\"1.6\" d=\"M12 3.6l8.3 15.6H3.7z\"/></svg><span class=\"ds-bm-code\">— — —</span><span class=\"ds-bm-t\">Next certification<small>targeted</small></span><time>2027</time></li></ul>",
+      "css": ".ds-bm { list-style: none; margin: 0; padding: 0; border-top: 2px solid #C4C9CE; font-family: \"Archivo\", \"Helvetica Neue\", Arial, sans-serif; color: #E8EAEC; } .ds-bm-row { display: grid; grid-template-columns: 2rem 8.5rem 1fr auto; gap: 1rem; align-items: center; padding-block: 0.85rem; border-bottom: 1px solid #2A3038; } .ds-bm-row svg { width: 1.5rem; height: 1.5rem; } .ds-bm-code { font-family: \"Martian Mono\", ui-monospace, monospace; font-size: 0.76rem; border: 1px solid var(--neon, #C2FF3D); color: var(--neon, #C2FF3D); padding: 0.12rem 0.4rem; justify-self: start; } .ds-bm-t { font-weight: 600; } .ds-bm-t small { display: block; font-weight: 400; color: #9AA1A9; font-size: 0.88rem; } .ds-bm-row time { font-family: \"Martian Mono\", ui-monospace, monospace; font-size: 0.75rem; color: var(--neon-2, #FFB020); } .ds-bm-row.is-planned { color: #9AA1A9; } .ds-bm-row.is-planned .ds-bm-code { border-style: dashed; border-color: #7C8590; color: #9AA1A9; }"
+    },
+    {
+      "name": "Terrain Pin",
+      "kind": "custom",
+      "refersTo": "pin-tag",
+      "description": "Benchmark pin standing on the isometric terrain: mono tag, glowing stem, diamond foot. Fills with neon on hover, focus or press and drives the HUD readout.",
+      "html": "<button class=\"ds-pin\" type=\"button\"><span class=\"ds-pin-tag\">CTA</span><span class=\"ds-pin-stem\"></span><span class=\"ds-pin-foot\"></span></button>",
+      "css": ".ds-pin { display: inline-grid; justify-items: center; background: none; border: 0; padding: 0; cursor: pointer; color: #E8EAEC; } .ds-pin-tag { font-family: \"Martian Mono\", ui-monospace, monospace; font-size: 0.72rem; padding: 0.2rem 0.45rem; background: #07080A; border: 1px solid var(--neon, #C2FF3D); color: #E8EAEC; white-space: nowrap; transition: background-color 200ms cubic-bezier(0.2,0,0,1), color 200ms cubic-bezier(0.2,0,0,1); } .ds-pin-stem { width: 1px; height: 48px; background: linear-gradient(var(--neon, #C2FF3D), color-mix(in srgb, var(--neon, #C2FF3D) 20%, transparent)); filter: drop-shadow(0 0 3px color-mix(in srgb, var(--neon, #C2FF3D) 55%, transparent)); } .ds-pin-foot { width: 7px; height: 7px; background: var(--neon, #C2FF3D); transform: translateY(3px) rotate(45deg); filter: drop-shadow(0 0 3px color-mix(in srgb, var(--neon, #C2FF3D) 55%, transparent)); } .ds-pin:hover .ds-pin-tag, .ds-pin:focus-visible .ds-pin-tag { background: var(--neon, #C2FF3D); color: #0B0D10; } .ds-pin:focus-visible { outline: none; } .ds-pin:focus-visible .ds-pin-tag { outline: 2px solid #E8EAEC; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Lunar Survey Sheet",
+    "overview": "Valentin's career is drawn as a topographic survey of the night side of the Moon. Every claim is a surveyed, dated, coded point on one grid. The page is a single map sheet: a sheet ruler across the top, a cartouche holding the name and the actions, a legend of conventional signs, a carroyage where one column is one year. \"LeadOn\" is the one who leads the way across the terrain.\n\nThe neon is cartographic, not decorative. It draws terrain mesh, index contours, crater rims, survey markers and the one action that matters (the CV). Night and regolith hold roughly nine tenths of any surface; neon is never a flat fill behind content. Depth comes from an isometric wireframe terrain lit by a low sun from the left, with LOLA-style hairline contours, not from stacked cards. Imagery is computed in the browser from real data (terrain, contours, ridgeline portrait from the real photo); nothing is generated.\n\nDensity is that of a well-set map legend: hairline-ruled rows, generous section padding, a 68ch reading measure. Lists replace card grids: a certification is a benchmark row, a job is a waypoint on a dashed trajectory.",
+    "keyCharacteristics": [
+      "Near-black cold void ground, never pure #000, with a slightly cold regolith grey ramp.",
+      "One dominant neon and one secondary neon, swappable as a pair (acid green / amber A/B, still open).",
+      "One variable family, Archivo, whose width axis carries hierarchy the way map lettering does; Martian Mono only for codes, dates and measurements.",
+      "Square corners everywhere; a 2px marker radius only on small controls.",
+      "Hairlines, index lines every fifth, double-ruled cartouches, carroyage ticks.",
+      "Glow on lines and marks only, never on text.",
+      "One signature motion: the terrain is swept once like a survey laser; content is visible by default."
+    ],
+    "rules": [
+      { "name": "The Nine-Tenths Night Rule", "body": "Void and regolith hold about 92% of a typical surface (void 62%, regolith 30%); dominant neon about 6%, secondary neon about 1.5%, alert under 1%. Neon is never a background flat behind content; it traces, marks, or carries the primary action.", "section": "colors" },
+      { "name": "The Neon Pair Rule", "body": "The two neons always travel as a pair through --neon and --neon-2. Components reference the semantic variables, never a raw acid or amber value, so the pending A/B decision is one attribute away.", "section": "colors" },
+      { "name": "The Ink on Paper Rule", "body": "On light grounds (paper sections, CV, print) the neon does not print: the mark and all accents switch to full ink (void-900 / regolith-500 / regolith-700).", "section": "colors" },
+      { "name": "The Width Is Hierarchy Rule", "body": "Hierarchy is set with the width axis first (125 → 112 → 100 → 75), then weight and scale. No second display family, no \"futuristic\" costume face; the cyberpunk comes from the neon and the terrain.", "section": "typography" },
+      { "name": "The Mono Is Measurement Rule", "body": "Martian Mono only for codes, dates and measurements. Sentences, names and headings are never set in mono.", "section": "typography" },
+      { "name": "The One Column, One Year Rule", "body": "On anything that shows time (hero terrain, itinerary, banner, carroyage), one column is one year, 2020 → 2031; years ahead of now are drawn flat, dashed and labelled as unsurveyed terrain.", "section": "layout" },
+      { "name": "The Glow on Lines Only Rule", "body": "Neon glow is applied to strokes and marks (contours, rims, stems, the scan line), never to text blocks, the monogram, or filled panels.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do reference --neon and --neon-2 in every component, so the pending acid / amber decision stays a single data-neon attribute.",
+      "Do keep neon to tracing, marking and the one primary action (CV); about 6% of a surface for the dominant neon, 1.5% for the secondary.",
+      "Do set hierarchy with Archivo's width axis: wdth 125 wide tracked capitals for the name, 112 for section titles, 100 for text, 75 for labels.",
+      "Do use Martian Mono for codes, dates and measurements only, with tabular numerals.",
+      "Do map time to the grid: one column is one year; draw the future flat and dashed as unsurveyed terrain.",
+      "Do show proof as benchmark rows and waypoints, with third-party marks (ServiceNow, Yunit, certification badges) only as proof in the detail, never in the identity.",
+      "Do compute imagery from real data (terrain, contours); the only portrait is the real, unprocessed photo.",
+      "Do switch to full ink on paper and print."
+    ],
+    "donts": [
+      "Don't use neon as a flat background panel or apply glow to text or to the monogram.",
+      "Don't use pure #000 for the ground; the night is void-900.",
+      "Don't round containers or build card grids, bento grids or skill bars; corners stay square, 2px only on small controls.",
+      "Don't introduce a second display face, Inter, Poppins, or a \"futuristic\" costume face.",
+      "Don't set sentences or headings in Martian Mono.",
+      "Don't fade sections in on scroll or make text wait for an animation.",
+      "Don't place the monogram next to a ServiceNow or employer logo, skew it, or halo it.",
+      "Don't use generated imagery, AI avatars, or any stylised or processed version of the photo.",
+      "Don't use alert red for anything but errors and strike-throughs."
+    ]
+  }
+}

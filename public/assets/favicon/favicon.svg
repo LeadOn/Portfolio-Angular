@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Monogramme Valentin Virot">
+  <title>Valentin Virot</title>
+  <rect width="64" height="64" fill="#0B0D10"/>
+  <g transform="translate(6.4 3.9) scale(.8)" fill="none" stroke-linejoin="miter" stroke-linecap="butt">
+    <path d="M27 8L32 16.9L37 8" stroke="#E8EAEC" stroke-width="2.6"/>
+    <path d="M21 8L32 27.6L43 8" stroke="#E8EAEC" stroke-width="2.6"/>
+    <path d="M13 8L32 41.9L51 8" stroke="#E8EAEC" stroke-width="2.6"/>
+    <path d="M3.5 8L32 58.5L60.5 8" stroke="#C2FF3D" stroke-width="5"/>
+  </g>
+</svg>

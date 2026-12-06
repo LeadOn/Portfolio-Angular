@@ -1,0 +1,156 @@
+<svg class="absolute" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="mark" viewBox="0 0 64 64">
+      <g fill="none" stroke-linejoin="miter" stroke-linecap="butt">
+        <path d="M27 8L32 16.9L37 8" stroke="currentColor" stroke-width="2.6" />
+        <path d="M21 8L32 27.6L43 8" stroke="currentColor" stroke-width="2.6" />
+        <path d="M13 8L32 41.9L51 8" stroke="currentColor" stroke-width="2.6" />
+        <path class="stroke-neon" d="M3.5 8L32 58.5L60.5 8" stroke-width="5" />
+      </g>
+    </symbol>
+    <symbol id="s-geo" viewBox="0 0 24 24">
+      <path class="fill-neon" d="M12 3l9.2 17H2.8z" />
+      <circle class="fill-void-900" cx="12" cy="14.4" r="2.1" />
+    </symbol>
+    <symbol id="s-summit" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 9l8.4 12.5H3.6z" />
+      <path d="M12 9V2.2" stroke="currentColor" stroke-width="1.5" />
+      <path class="fill-neon-2" d="M12.6 2.2l5.6 2.1-5.6 2.1z" />
+    </symbol>
+    <symbol id="s-base" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M2.5 20.5h19" />
+        <path d="M4.5 20.5a7.5 7.5 0 0 1 15 0" />
+        <path d="M12 13V8.2" />
+      </g>
+      <circle class="fill-neon" cx="12" cy="6.6" r="1.7" />
+      <path fill="currentColor" d="M10.4 16.4h3.2v4.1h-3.2z" />
+    </symbol>
+    <symbol id="s-view" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <path d="M12 15.5L4.5 7" />
+        <path d="M12 15.5L8 4.6" />
+        <path d="M12 15.5V3.8" />
+        <path d="M12 15.5L16 4.6" />
+        <path d="M12 15.5L19.5 7" />
+      </g>
+      <circle class="fill-neon-2" cx="12" cy="17.6" r="3" />
+    </symbol>
+    <symbol id="s-signal" viewBox="0 0 24 24">
+      <circle class="fill-neon-2" cx="12" cy="12" r="2.2" />
+      <g class="stroke-neon-2" fill="none" stroke-width="1.6" stroke-linecap="round">
+        <path d="M8.3 8.3a5.2 5.2 0 0 0 0 7.4M15.7 8.3a5.2 5.2 0 0 1 0 7.4" />
+        <path d="M5.3 5.3a9.4 9.4 0 0 0 0 13.4M18.7 5.3a9.4 9.4 0 0 1 0 13.4" />
+      </g>
+    </symbol>
+    <symbol id="i-down" viewBox="0 0 16 16">
+      <path
+        d="M8 2v9M4 7.5L8 11.5l4-4M3 14h10"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="square"
+      />
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 16 16">
+      <path
+        d="M2 3.5h12v9H2z M2 4l6 4.6L14 4"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+      />
+    </symbol>
+  </defs>
+</svg>
+
+<a
+  class="absolute -top-16 left-4 z-60 bg-neon px-4 py-[0.6rem] font-demibold text-void-900 no-underline focus:top-2"
+  href="#content"
+  i18n="@@a11y.skip"
+  >Aller au contenu</a
+>
+
+<header class="sticky top-0 z-30 border-b border-hairline bg-void-950">
+  <div
+    class="mx-auto flex min-h-13 w-full max-w-grid items-center gap-6 px-margin max-md:justify-between"
+  >
+    <a
+      class="flex items-center gap-3 whitespace-nowrap no-underline"
+      href="#top"
+      i18n-aria-label="@@ruler.home"
+      aria-label="Haut de la page"
+    >
+      <svg class="h-auto w-6 flex-none text-regolith-100" viewBox="0 0 64 64" aria-hidden="true">
+        <use href="#mark" />
+      </svg>
+      <span class="text-[0.8rem] font-bold tracking-wider uppercase font-stretch-112% max-md:hidden"
+        >Valentin Virot</span
+      >
+    </a>
+    <nav
+      class="ml-auto scrollbar-none overflow-x-auto max-md:hidden [&::-webkit-scrollbar]:hidden"
+      i18n-aria-label="@@ruler.nav"
+      aria-label="Sommaire"
+    >
+      <ul class="flex gap-1">
+        @for (n of nav; track n.id) {
+          <li>
+            <a
+              class="block border-b-2 border-transparent px-2 py-[0.55rem] text-[0.85rem] font-semibold tracking-[0.06em] text-regolith-300 uppercase font-stretch-condensed no-underline transition-[color,border-color] duration-200 ease-snap hover:text-regolith-100 aria-current:border-neon aria-current:text-regolith-100"
+              [href]="'#' + n.id"
+              [attr.aria-current]="current() === n.id ? 'true' : null"
+              >{{ n.label }}</a
+            >
+          </li>
+        }
+      </ul>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a
+        class="inline-flex min-h-9 min-w-11 items-center justify-center border border-regolith-500 font-mono text-[0.75rem] text-regolith-200 no-underline transition-[border-color,color] duration-200 ease-snap hover:border-regolith-100 hover:text-regolith-100"
+        [href]="otherLanguage.href"
+        [attr.hreflang]="otherLanguage.code"
+        [attr.lang]="otherLanguage.code"
+        [attr.aria-label]="otherLanguage.name"
+        >{{ otherLanguage.label }}</a
+      >
+      <a appButton [href]="cv" download
+        ><svg aria-hidden="true"><use href="#i-down" /></svg
+        ><span class="max-xs:hidden" i18n="@@ruler.cv">Télécharger le CV</span
+        ><span class="hidden max-xs:inline">CV</span></a
+      >
+    </div>
+  </div>
+  <!-- Ruler graduations: a tick every 10px, a longer one every 100px. -->
+  <div
+    class="h-2 [background:repeating-linear-gradient(90deg,var(--regolith-500)_0_1px,transparent_1px_10px)_bottom/100%_4px_no-repeat,repeating-linear-gradient(90deg,var(--regolith-300)_0_1px,transparent_1px_100px)_bottom/100%_8px_no-repeat]"
+    aria-hidden="true"
+  ></div>
+</header>
+
+<main id="top">
+  <app-home />
+</main>
+
+<footer class="pt-8 pb-[calc(var(--space-6)+4rem)] text-[0.9rem] text-regolith-300">
+  <div class="mx-auto flex w-full max-w-grid flex-wrap justify-between gap-x-8 gap-y-3 px-margin">
+    <span>© {{ year }} Valentin Virot · LeadOn</span>
+  </div>
+</footer>
+
+<div
+  class="fixed right-4 bottom-4 z-25 flex translate-y-[calc(100%+2rem)] items-center gap-3 border-2 border-regolith-200 bg-regolith-850 py-[0.45rem] pr-[0.45rem] pl-[0.8rem] shadow-cartouche outline outline-offset-2 outline-regolith-500 transition-transform duration-420 ease-survey data-on:translate-y-0 motion-reduce:transition-none"
+  [attr.data-on]="legendOn() ? '' : null"
+  [attr.aria-hidden]="legendOn() ? null : 'true'"
+>
+  <svg class="w-7 flex-none text-regolith-100" viewBox="0 0 64 64" aria-hidden="true">
+    <use href="#mark" />
+  </svg>
+  <span
+    class="text-small font-semibold tracking-label uppercase font-stretch-condensed max-md:hidden"
+    >Valentin Virot</span
+  >
+  <a appButton size="sm" [href]="cv" download [attr.tabindex]="legendOn() ? null : -1"
+    ><svg aria-hidden="true"><use href="#i-down" /></svg>CV</a
+  >
+</div>

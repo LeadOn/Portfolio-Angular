@@ -1,0 +1,66 @@
+<section appSection sheet="A1" id="profile" aria-labelledby="h-profile">
+  <div class="col-[1/span_10] max-md:col-span-full">
+    <h2
+      id="h-profile"
+      class="text-[clamp(2.1rem,1.2rem+3.4vw,4.4rem)] leading-tight font-bold tracking-[-0.01em] text-balance font-stretch-112% [&_em]:text-neon [&_em]:not-italic"
+      i18n="@@about.statement"
+    >
+      Je cartographie la plateforme, <em>puis j'ouvre la voie.</em>
+    </h2>
+    <span
+      class="mt-4 block text-[clamp(1.2rem,1rem+1vw,1.75rem)] font-normal text-neon-2 italic"
+      lang="en"
+      i18n="@@about.tagline"
+      >I map the platform, then lead the way. Lead on.</span
+    >
+  </div>
+
+  <div
+    class="col-span-full mt-24 grid grid-cols-3 border-t-2 border-regolith-200 max-md:mt-16 max-md:grid-cols-1"
+  >
+    @for (angle of angles; track angle.icon) {
+      <div
+        class="pt-6 pr-6 pb-8 pl-0 not-first:border-l not-first:border-hairline not-first:pl-6 max-md:not-first:border-t max-md:not-first:border-l-0 max-md:not-first:pl-0"
+      >
+        <h3 class="mb-3 text-place leading-snug font-demibold text-balance">{{ angle.title }}</h3>
+        <p class="text-pretty text-regolith-200">{{ angle.body }}</p>
+        <p class="mt-4 flex items-baseline gap-2 text-[0.95rem] text-pretty text-neon-2">
+          <svg
+            class="size-[18px] flex-none translate-y-[3px]"
+            [class.text-regolith-100]="angle.light"
+            aria-hidden="true"
+          >
+            <use [attr.href]="angle.icon" /></svg
+          ><span>{{ angle.proof }}</span>
+        </p>
+      </div>
+    }
+  </div>
+
+  <div class="col-span-full mt-24 grid grid-cols-12 gap-x-gutter max-md:mt-16">
+    <div class="col-[1/span_4] grid content-start gap-3 max-lg:col-span-full">
+      <h3 class="text-place leading-snug font-demibold text-balance" i18n="@@about.layers.title">
+        Couches techniques
+      </h3>
+      <p class="max-w-[36ch] text-pretty text-regolith-300" i18n="@@about.layers.body">
+        Des années de pratique plutôt que des jauges : du développement au réseau, du matériel au
+        cloud, pour mener un projet de bout en bout, Dev et Ops compris.
+      </p>
+    </div>
+    <ul class="col-[6/span_7] border-t-2 border-regolith-200 max-lg:col-span-full max-lg:mt-6">
+      @for (layer of layers; track layer.name) {
+        <li
+          class="grid grid-cols-[minmax(9rem,1.2fr)_5.5rem_2fr] items-baseline gap-4 border-b border-hairline py-[0.85rem] max-md:grid-cols-[1fr_auto]"
+        >
+          <span class="font-demibold">{{ layer.name }}</span>
+          <span class="font-mono text-[0.78rem] whitespace-nowrap text-neon-2">{{
+            layer.years
+          }}</span>
+          <span class="text-[0.95rem] text-regolith-300 max-md:col-span-full">{{
+            layer.detail
+          }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

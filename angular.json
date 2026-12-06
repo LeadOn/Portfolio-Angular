@@ -5,11 +5,6 @@
   "projects": {
     "leadon-portfolio": {
       "projectType": "application",
-      "schematics": {
-        "@schematics/angular:component": {
-          "style": "css"
-        }
-      },
       "root": "",
       "sourceRoot": "src",
       "prefix": "app",
@@ -21,13 +16,20 @@
               "base": "dist/leadon-portfolio"
             },
             "index": "src/index.html",
-            "polyfills": ["zone.js"],
+            "polyfills": ["@angular/localize/init"],
             "tsConfig": "tsconfig.app.json",
-            "inlineStyleLanguage": "css",
-            "assets": ["src/favicon.ico", "src/assets"],
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              }
+            ],
             "styles": ["src/styles.css"],
-            "scripts": [],
-            "browser": "src/main.ts"
+            "scripts": ["brand/relief.js"],
+            "browser": "src/main.ts",
+            "server": "src/main.server.ts",
+            "outputMode": "static",
+            "i18nMissingTranslation": "error"
           },
           "configurations": {
             "production": {
@@ -39,11 +41,12 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "2kb",
-                  "maximumError": "4kb"
+                  "maximumWarning": "4kb",
+                  "maximumError": "8kb"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "localize": true
             },
             "development": {
               "optimization": false,
@@ -54,8 +57,11 @@
             "testing": {
               "aot": false,
               "optimization": false,
-              "extractLicenses": false,
-              "polyfills": ["zone.js", "zone.js/testing"]
+              "extractLicenses": false
+            },
+            "en": {
+              "localize": ["en"],
+              "baseHref": "/en/"
             }
           },
           "defaultConfiguration": "production"
@@ -67,7 +73,11 @@
               "buildTarget": "leadon-portfolio:build:production"
             },
             "development": {
-              "buildTarget": "leadon-portfolio:build:development"
+              "buildTarget": "leadon-portfolio:build:development",
+              "proxyConfig": "proxy.conf.mjs"
+            },
+            "en": {
+              "buildTarget": "leadon-portfolio:build:development,en"
             }
           },
           "defaultConfiguration": "development"
@@ -75,7 +85,9 @@
         "extract-i18n": {
           "builder": "@angular/build:extract-i18n",
           "options": {
-            "buildTarget": "leadon-portfolio:build"
+            "buildTarget": "leadon-portfolio:build",
+            "format": "json",
+            "outputPath": "src/locale"
           }
         },
         "test": {
@@ -86,36 +98,22 @@
             "runner": "vitest"
           }
         }
+      },
+      "i18n": {
+        "sourceLocale": {
+          "code": "fr",
+          "subPath": ""
+        },
+        "locales": {
+          "en": {
+            "translation": "src/locale/messages.en.json",
+            "subPath": "en"
+          }
+        }
       }
     }
   },
   "cli": {
     "analytics": false
-  },
-  "schematics": {
-    "@schematics/angular:component": {
-      "type": "component"
-    },
-    "@schematics/angular:directive": {
-      "type": "directive"
-    },
-    "@schematics/angular:service": {
-      "type": "service"
-    },
-    "@schematics/angular:guard": {
-      "typeSeparator": "."
-    },
-    "@schematics/angular:interceptor": {
-      "typeSeparator": "."
-    },
-    "@schematics/angular:module": {
-      "typeSeparator": "."
-    },
-    "@schematics/angular:pipe": {
-      "typeSeparator": "."
-    },
-    "@schematics/angular:resolver": {
-      "typeSeparator": "."
-    }
   }
 }

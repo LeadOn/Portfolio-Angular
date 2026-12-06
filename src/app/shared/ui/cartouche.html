@@ -1,0 +1,64 @@
+<div class="flex items-center gap-4 border-b border-regolith-500 px-6 py-4">
+  <img
+    class="size-14 flex-none rounded-full border border-regolith-500 object-cover"
+    ngSrc="assets/img/avatar.jpg"
+    alt=""
+    width="56"
+    height="56"
+    [loading]="survey() ? 'eager' : 'lazy'"
+    decoding="async"
+  />
+  <div>
+    <div
+      class="text-[1.02rem] leading-[1.1] font-extrabold tracking-wider uppercase font-stretch-112%"
+    >
+      Valentin Virot
+    </div>
+    <div class="text-[0.92rem] text-neon-2 italic" i18n="@@hero.handle">dit LeadOn</div>
+  </div>
+</div>
+@if (survey()) {
+  <dl class="grid grid-cols-[auto_1fr] border-b border-regolith-500 max-md:hidden">
+    @for (fact of facts; track fact.term; let last = $last) {
+      <!-- A hairline separates the rows; the last one rests on the border of the list. -->
+      @let rule = last ? '' : 'border-b border-hairline';
+      <dt
+        class="py-[0.45rem] pr-0 pl-6 text-[0.78rem] font-semibold tracking-widest text-regolith-300 uppercase font-stretch-condensed"
+        [class]="rule"
+      >
+        {{ fact.term }}
+      </dt>
+      <dd
+        class="px-6 py-[0.45rem] text-right text-[0.9rem]"
+        [class]="fact.mono ? rule + ' font-mono tracking-normal tabular-nums' : rule"
+      >
+        {{ fact.value }}
+      </dd>
+    }
+  </dl>
+}
+<div class="grid grid-cols-2 gap-2 px-6 py-4">
+  <a appButton [href]="profile.cvFr" download hreflang="fr"
+    ><svg aria-hidden="true"><use href="#i-down" /></svg>CV FR</a
+  >
+  <a appButton [href]="profile.cvEn" download hreflang="en"
+    ><svg aria-hidden="true"><use href="#i-down" /></svg>CV EN</a
+  >
+  @if (survey()) {
+    <a appButton="secondary" class="col-span-full" [href]="'mailto:' + profile.email"
+      ><svg aria-hidden="true"><use href="#i-mail" /></svg
+      ><span i18n="@@hero.contact">Me contacter</span></a
+    >
+  }
+</div>
+<div class="flex flex-wrap gap-x-4 gap-y-1 px-6 pb-4">
+  @for (link of links; track link.name) {
+    <a
+      class="py-[0.4rem] font-mono text-[0.75rem] text-regolith-200 underline decoration-1 underline-offset-[0.22em] hover:text-regolith-100 hover:decoration-2"
+      [href]="link.url"
+      target="_blank"
+      rel="noopener noreferrer"
+      >{{ link.name }} ↗</a
+    >
+  }
+</div>

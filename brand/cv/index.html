@@ -1,0 +1,51 @@
+<!doctype html>
+<!--
+  Printable CV, A4, ink on paper (DESIGN.md, "The Ink on Paper Rule").
+  One page per language: index.html?lang=fr (default) or ?lang=en.
+  Content lives in cv.js; `npm run cv` prints both PDFs into public/assets/files/.
+-->
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Valentin Virot · CV</title>
+    <meta name="author" content="Valentin Virot" />
+    <link rel="stylesheet" href="../tokens.css" />
+    <link rel="stylesheet" href="cv.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <!-- Map symbols of the site, in ink: the neon marker prints as solid ink. -->
+      <symbol id="s-geo" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 3l9.2 17H2.8z" />
+        <circle fill="#fff" cx="12" cy="14.4" r="2.1" />
+      </symbol>
+      <symbol id="s-summit" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 9l8.4 12.5H3.6z" />
+        <path d="M12 9V2.2" stroke="currentColor" stroke-width="1.5" />
+        <path fill="currentColor" d="M12.6 2.2l5.6 2.1-5.6 2.1z" />
+      </symbol>
+      <symbol id="s-base" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+          <path d="M2.5 20.5h19" />
+          <path d="M4.5 20.5a7.5 7.5 0 0 1 15 0" />
+          <path d="M12 13V8.2" />
+        </g>
+        <circle fill="currentColor" cx="12" cy="6.6" r="1.7" />
+        <path fill="currentColor" d="M10.4 16.4h3.2v4.1h-3.2z" />
+      </symbol>
+      <symbol id="s-view" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <path d="M12 15.5L4.5 7" />
+          <path d="M12 15.5L8 4.6" />
+          <path d="M12 15.5V3.8" />
+          <path d="M12 15.5L16 4.6" />
+          <path d="M12 15.5L19.5 7" />
+        </g>
+        <circle fill="currentColor" cx="12" cy="17.6" r="3" />
+      </symbol>
+    </svg>
+    <main class="sheet" id="sheet"></main>
+    <script src="cv.js"></script>
+  </body>
+</html>

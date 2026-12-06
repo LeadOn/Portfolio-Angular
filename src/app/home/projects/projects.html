@@ -1,0 +1,84 @@
+<section appSection sheet="D1" class="bg-regolith-850" id="projects" aria-labelledby="h-projects">
+  <div
+    appSectionIntro
+    headingId="h-projects"
+    i18n-heading="@@projects.title"
+    heading="Ouvrages"
+    i18n-lede="@@projects.lede"
+    lede="Des outils et des expérimentations publiés en open source, relevés en direct depuis GitHub."
+  ></div>
+
+  <div
+    class="col-span-full grid border-t-2 border-regolith-200"
+    aria-live="polite"
+    [attr.aria-busy]="state() === 'loading'"
+  >
+    @switch (state()) {
+      @case ('loading') {
+        <span
+          class="border-b border-hairline py-4 text-regolith-300 italic"
+          i18n="@@projects.loading"
+          >Relevé des dépôts en cours…</span
+        >
+      }
+      @case ('error') {
+        <p
+          class="border-b border-l-2 border-hairline border-l-alert py-4 pl-4 text-pretty text-regolith-200"
+          role="alert"
+          i18n="@@projects.error"
+        >
+          GitHub ne répond pas pour l'instant. Les dépôts restent consultables directement sur le
+          profil.
+        </p>
+      }
+      @default {
+        @for (repository of repositories(); track repository.id) {
+          <a
+            class="grid grid-cols-[1fr_auto] gap-x-6 gap-y-2 border-b border-hairline px-0 py-4 no-underline [transition:background-color_200ms_var(--ease-snap),padding_420ms_var(--ease-survey)] hover:bg-[color-mix(in_srgb,var(--neon)_8%,transparent)] hover:px-4 focus-visible:bg-[color-mix(in_srgb,var(--neon)_8%,transparent)] focus-visible:px-4"
+            [href]="repository.html_url"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="flex items-center gap-[0.6rem] text-[1.08rem] font-demibold"
+              ><svg class="size-[1.15rem] flex-none" aria-hidden="true">
+                <use href="#s-signal" /></svg
+              >{{ repository.name }}</span
+            >
+            <span class="col-1 text-[0.95rem] text-regolith-300">{{
+              repository.description || noDescription
+            }}</span>
+            @if (repository.topics?.length) {
+              <span class="col-1 flex flex-wrap gap-2">
+                @for (topic of repository.topics; track topic) {
+                  <span
+                    class="border border-regolith-500 px-2 py-[0.2rem] text-[0.72rem] font-semibold tracking-widest text-regolith-200 uppercase font-stretch-condensed"
+                    >{{ topic }}</span
+                  >
+                }
+              </span>
+            }
+            <span class="col-2 row-[1/span_3] self-center font-mono text-[0.72rem] text-neon-2">{{
+              repository.language || '—'
+            }}</span>
+          </a>
+        } @empty {
+          <span
+            class="border-b border-hairline py-4 text-regolith-300 italic"
+            i18n="@@projects.empty"
+            >Aucun dépôt public pour l'instant.</span
+          >
+        }
+      }
+    }
+  </div>
+  <p class="col-span-full mt-6 text-pretty">
+    <a
+      appButton="link"
+      [href]="profile.github"
+      target="_blank"
+      rel="noopener noreferrer"
+      i18n="@@projects.more"
+      >Tous les dépôts sur GitHub</a
+    >
+  </p>
+</section>

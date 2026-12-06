@@ -1,0 +1,80 @@
+<section
+  appSection
+  sheet="B1"
+  class="bg-regolith-850"
+  id="certifications"
+  aria-labelledby="h-certifications"
+>
+  <div
+    appSectionIntro
+    headingId="h-certifications"
+    i18n-heading="@@certs.title"
+    heading="Points géodésiques"
+    i18n-lede="@@certs.lede"
+    lede="Six certifications ServiceNow, dont celle d'architecte technique (CTA), et trois accréditations. Chacune est un point levé : daté, codé, vérifiable."
+  ></div>
+
+  <div class="col-[1/span_7] max-lg:col-span-full">
+    <h3 class="mb-4 text-place leading-snug font-demibold text-balance" i18n="@@certs.certs">
+      Certifications
+    </h3>
+    <ul class="border-t-2 border-regolith-200">
+      @for (cert of certifications; track cert.code) {
+        <li
+          class="grid grid-cols-[2rem_8.5rem_1fr_auto] items-center gap-4 border-b border-hairline py-[0.85rem] max-md:grid-cols-[1.6rem_7rem_1fr]"
+        >
+          <svg class="size-6" aria-hidden="true"><use href="#s-geo" /></svg>
+          <span
+            class="justify-self-start border border-neon px-[0.4rem] py-[0.12rem] font-mono text-[0.76rem] text-neon"
+            >{{ cert.code }}</span
+          >
+          <span class="font-semibold"
+            >{{ cert.title
+            }}<small class="block text-[0.88rem] font-normal text-regolith-300">{{
+              cert.kind
+            }}</small></span
+          >
+          <time
+            class="font-mono text-[0.75rem] text-neon-2 max-md:col-3"
+            [attr.datetime]="cert.ym"
+            >{{ cert.ym }}</time
+          >
+        </li>
+      }
+    </ul>
+  </div>
+
+  <div class="col-[9/span_4] max-lg:col-span-full max-lg:mt-12">
+    <h3
+      class="mb-4 text-place leading-snug font-demibold text-balance"
+      i18n="@@certs.accreditations"
+    >
+      Accréditations
+    </h3>
+    <ul class="border-t-2 border-regolith-200">
+      @for (accreditation of accreditations; track accreditation.title) {
+        <li
+          class="grid grid-cols-[2rem_1fr_auto] items-center gap-4 border-b border-hairline py-[0.85rem] max-md:grid-cols-[1.6rem_1fr]"
+        >
+          <svg class="size-6" aria-hidden="true"><use href="#s-geo" /></svg>
+          <span class="font-semibold"
+            >{{ accreditation.title
+            }}<small class="block text-[0.88rem] font-normal text-regolith-300">{{
+              accreditation.kind
+            }}</small></span
+          >
+          @if (accreditation.ym) {
+            <time
+              class="font-mono text-[0.75rem] text-neon-2 max-md:col-2"
+              [attr.datetime]="accreditation.ym"
+              >{{ accreditation.ym }}</time
+            >
+          }
+        </li>
+      }
+    </ul>
+    <p class="mt-4 text-[0.92rem] text-pretty text-regolith-300" i18n="@@certs.note">
+      Toutes délivrées par ServiceNow. Les deltas de chaque version sont validés depuis la CSA.
+    </p>
+  </div>
+</section>
